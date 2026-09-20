@@ -1,229 +1,117 @@
-#  Vehicle Rental and Fleet Management System
+# Vehicle Rental and Fleet Management System
 
 ## Project Overview
 
-The **Vehicle Rental and Fleet Management System** is a web-based project designed to provide a simple and user-friendly interface for managing vehicle rentals and fleet information.
+The **Vehicle Rental and Fleet Management System** is a web-based academic project designed to provide an organized interface for managing vehicles, customers, bookings, rentals, maintenance, and payments.
 
-The project focuses on designing a modern and responsive web interface where users can explore available vehicles, view their details, and understand the rental process. The interface is designed to provide a smooth experience for both customers and fleet administrators.
+The project is structured as a modular vehicle rental platform where different areas of the rental process are represented through dedicated web pages. The main objective is to create a clear, user-friendly, and responsive frontend that can represent the complete workflow of a vehicle rental and fleet management system.
 
-The current phase of the project focuses on developing the **frontend using HTML and CSS**, with JavaScript to be incorporated wherever required for interactive functionality.
-
-
-## Objectives
-
-* Design a clean and user-friendly vehicle rental website.
-* Display available vehicles with relevant information.
-* Provide an organized interface for vehicle and rental management.
-* Create responsive web pages that work across different screen sizes.
-* Build a strong frontend foundation that can later be integrated with a backend and database.
+The current implementation focuses on the frontend development of the system using **HTML5 and CSS3**. The project structure has been planned in a way that allows additional functionality and backend integration to be added in later stages.
 
 
-## Planned Features
+## Project Objectives
 
-### Home Page
+The main objectives of the project are:
 
-* Attractive landing section
-* Introduction to the vehicle rental service
-* Call-to-action buttons
-* Featured vehicles
-* Navigation menu
-
-### Vehicle Listing
-
-* Display available vehicles
-* Vehicle images
-* Vehicle name and category
-* Rental price
-* Basic vehicle specifications
-* Availability status
-
-### Vehicle Details
-
-* Detailed vehicle information
-* Vehicle specifications
-* Rental pricing
-* Booking/rental option
-
-### Rental Section
-
-* Rental/booking form
-* Pickup and return details
-* Vehicle selection
-* Rental information
-
-### User Interface
-
-* Login page
-* Registration page
-* User profile/dashboard interface
-
-### Fleet Management
-
-* Vehicle management interface
-* Vehicle availability information
-* Fleet overview
-* Rental status display
-
-### Admin Dashboard
-
-* Dashboard interface
-* Vehicle management
-* Rental management
-* Customer information
-* Fleet statistics
+- To design a structured and user-friendly vehicle rental website.
+- To organize vehicle information according to different vehicle categories.
+- To provide dedicated sections for customers, bookings, rentals, maintenance, and payments.
+- To create a consistent navigation structure across the website.
+- To apply HTML5 concepts for page structure and content organization.
+- To apply CSS3 concepts for layout, styling, spacing, forms, cards, and responsive design.
+- To maintain a modular project structure that can be extended in future development phases.
+- To create a frontend foundation for a complete vehicle rental and fleet management application.
 
 
-## Technologies Used
+## Main Modules
 
-### Frontend
+The website is divided into the following major modules:
 
-* **HTML5** – Used to structure the web pages and content.
-* **CSS3** – Used for styling, layout, responsiveness, and visual design.
-* **JavaScript** – Optional; can be used to add interactive functionality.
+### 1. Vehicles
 
-### Development Tools
+The Vehicles section provides an organized view of the vehicles available in the system.
 
-* Visual Studio Code
-* Git
-* GitHub
-* Web Browser
+It includes separate category pages to make vehicle browsing easier:
 
+- Sedans
+- SUVs
+- Hatchbacks
+- Two-Wheelers
 
-## Frontend Design
-
-The website will follow a clean and modern design approach with a focus on:
-
-* Responsive layouts
-* Simple navigation
-* Clear typography
-* Consistent spacing
-* Vehicle-focused visual presentation
-* User-friendly forms
-* Interactive buttons and components
-* Mobile-friendly design
+The vehicle pages contain vehicle-related information along with images and rental-related details.
 
 
-## Project Structure
+### 2. Customers
 
+The Customers section is designed to organize customer-related information.
+
+This module provides the frontend structure required for managing and displaying customer details within the vehicle rental system.
+
+
+### 3. Bookings
+
+The Bookings section represents the booking process of the rental system.
+
+It provides the interface structure required for recording and displaying vehicle booking information such as customer details, selected vehicle, and booking-related information.
+
+
+### 4. Rentals
+
+The Rentals section represents the rental management part of the system.
+
+It is intended to organize rental information and provide a dedicated interface for tracking rental-related details.
+
+
+### 5. Maintenance
+
+The Maintenance section is designed to represent vehicle maintenance records.
+
+It provides the structure required to organize information related to vehicle servicing and maintenance activities.
+
+
+### 6. Payments
+
+The Payments section represents the payment-related part of the rental system.
+
+It provides a dedicated interface structure for organizing payment information associated with vehicle rentals.
+
+
+## Vehicle Categories
+
+The system currently organizes vehicles into the following categories:
+
+- **Sedans**
+- **SUVs**
+- **Hatchbacks**
+- **Two-Wheelers**
+
+This categorization helps keep vehicle information organized and makes it easier to navigate through different types of vehicles.
+
+
+## Website Structure
+
+The current frontend is organized into multiple HTML pages, with each page representing a specific part of the system.
 
 Vehicle-Rental-and-Fleet-Management-System/
 │
 ├── index.html
+│
 ├── vehicles.html
-├── vehicle-details.html
-├── booking.html
-├── login.html
-├── register.html
-├── dashboard.html
+├── sedans.html
+├── suvs.html
+├── hatchbacks.html
+├── two-wheelers.html
+│
+├── customers.html
+├── bookings.html
+├── rentals.html
+├── maintenance.html
+├── payments.html
 │
 ├── css/
 │   └── style.css
 │
 ├── images/
-│   └── vehicle-images/
-│
-├── js/
-│   └── script.js
+│   └── vehicle and website images
 │
 └── README.md
-
-
-> `js/` can be used if JavaScript functionality is added to the project.
-
-
-
-## Project Workflow
-
-The basic user flow of the website will be:
-
-
-Home Page
-    ↓
-Browse Vehicles
-    ↓
-View Vehicle Details
-    ↓
-Select Vehicle
-    ↓
-Rental / Booking Form
-    ↓
-Booking Confirmation
-
-The administrative flow can be represented as:
-
-Admin Login
-    ↓
-Admin Dashboard
-    ↓
-Manage Vehicles
-    ↓
-Manage Rentals
-    ↓
-View Fleet Information
-
-
-
-## Responsive Design
-
-The website will be designed to provide a consistent user experience across:
-
-* Desktop
-* Laptop
-* Tablet
-* Mobile devices
-
-CSS media queries and responsive layout techniques will be used to adapt the interface to different screen sizes.
-
-
-## Future Scope
-
-The frontend can later be connected to a backend and database to introduce real application functionality such as:
-
-* User authentication
-* Vehicle booking
-* Real-time vehicle availability
-* Rental management
-* Customer management
-* Fleet management
-* Payment integration
-* Rental history
-* Vehicle maintenance tracking
-* Admin analytics
-
-
-
-## Learning Outcomes
-
-This project will help in understanding:
-
-* HTML page structure
-* CSS styling and layouts
-* Flexbox and CSS Grid
-* Responsive web design
-* Forms and input elements
-* UI/UX principles
-* Basic JavaScript interaction
-* Website organization and component structure
-* Git and GitHub workflow
-
-
-
-## Project Status
-
-**Status:** In Development
-
-### Current Phase
-
-**Phase 1 – Frontend Design**
-
-The current implementation focuses on creating the website interface using **HTML5 and CSS3**.
-
-Backend integration and database functionality can be added in future phases.
-
-
-
-##  Project Type
-
-**Full Stack Web Development – Frontend Phase**
-
-This project is being developed as an academic mini project to demonstrate the design and development of a vehicle rental and fleet management web application.
