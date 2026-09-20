@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance - FleetDrive</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img class="img" src="images/image.png" alt="">
+                Fleet<span>Drive</span>
+            </a>
+            <nav class="navbar">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="vehicles.html" class="nav-link">Vehicles</a>
+                <a href="customers.html" class="nav-link">Customers</a>
+                <a href="bookings.html" class="nav-link">Bookings</a>
+                <a href="rentals.html" class="nav-link">Rentals</a>
+                <a href="maintenance.html" class="nav-link active">Maintenance</a>
+                <a href="payments.html" class="nav-link">Payments</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="section-title">
+            <h2>Fleet Maintenance & Service Logs</h2>
+            <p>Scheduled servicing, mechanical repairs, diagnostic inspections, and workshop records</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Under Maintenance Now</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Serviced This Month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">Rs. 38,400</div>
+                <div class="stat-label">Monthly Service Expenses</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Safety Compliance</div>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <div class="filter-bar-left">
+                <input type="text" class="search-box" placeholder="Search vehicle, log ID, or issue...">
+                <select class="filter-select">
+                    <option value="">All Statuses</option>
+                    <option value="in-service">In Service (3)</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <select class="filter-select">
+                    <option value="">All Service Types</option>
+                    <option value="periodic">Periodic Service</option>
+                    <option value="brakes">Brakes & Suspension</option>
+                    <option value="ac">Air Conditioning</option>
+                    <option value="alignment">Wheel Alignment</option>
+                </select>
+            </div>
+            <a href="#log-service" class="btn-primary">+ Log Maintenance Service</a>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Log ID</th>
+                        <th>Vehicle & Plate</th>
+                        <th>Service Type</th>
+                        <th>Authorized Workshop</th>
+                        <th>Sent Date</th>
+                        <th>Estimated Ready</th>
+                        <th>Cost</th>
+                        <th>Work Description</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>MT-301</strong></td>
+                        <td>Tata Harrier (UP-85-TH-8899)</td>
+                        <td>Periodic Service</td>
+                        <td>Tata Authorized Service Mathura</td>
+                        <td>17 Sep 2026</td>
+                        <td>21 Sep 2026</td>
+                        <td>Rs. 8,500</td>
+                        <td>Engine oil, fuel filter replacement & diagnostics</td>
+                        <td><span class="badge status-maintenance">In Service</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>MT-302</strong></td>
+                        <td>Toyota Fortuner (UP-85-TF-9999)</td>
+                        <td>Brake Overhaul</td>
+                        <td>Prime Toyota Workshop NH-19</td>
+                        <td>18 Sep 2026</td>
+                        <td>20 Sep 2026</td>
+                        <td>Rs. 6,200</td>
+                        <td>Front brake pad replacement and fluid flushing</td>
+                        <td><span class="badge status-maintenance">In Service</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>MT-303</strong></td>
+                        <td>Royal Enfield Classic (UP-85-RE-9012)</td>
+                        <td>Clutch & Chain Tuning</td>
+                        <td>Royal Enfield Service Hub Cantt</td>
+                        <td>18 Sep 2026</td>
+                        <td>19 Sep 2026</td>
+                        <td>Rs. 1,800</td>
+                        <td>Clutch cable renewal and chain sprockets lubing</td>
+                        <td><span class="badge status-maintenance">In Service</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>MT-304</strong></td>
+                        <td>Honda City (UP-85-HC-3344)</td>
+                        <td>Periodic 30,000 km</td>
+                        <td>Apex Honda Service Mathura</td>
+                        <td>10 Sep 2026</td>
+                        <td>12 Sep 2026</td>
+                        <td>Rs. 4,500</td>
+                        <td>Synthetic engine oil and air filter replacement</td>
+                        <td><span class="badge status-completed">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>MT-305</strong></td>
+                        <td>Mahindra Thar (UP-85-TR-4400)</td>
+                        <td>4x4 Alignment</td>
+                        <td>Mahindra Offroad Garage Cantt</td>
+                        <td>08 Sep 2026</td>
+                        <td>09 Sep 2026</td>
+                        <td>Rs. 3,200</td>
+                        <td>4WD differential check & computerized wheel alignment</td>
+                        <td><span class="badge status-completed">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>MT-306</strong></td>
+                        <td>Hyundai Creta (UP-85-AB-1234)</td>
+                        <td>AC Overhaul</td>
+                        <td>City Hyundai Service Center</td>
+                        <td>05 Sep 2026</td>
+                        <td>06 Sep 2026</td>
+                        <td>Rs. 2,400</td>
+                        <td>Cabin filter cleaning and R134a gas recharge</td>
+                        <td><span class="badge status-completed">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>MT-307</strong></td>
+                        <td>Maruti Suzuki Swift (UP-85-SW-5678)</td>
+                        <td>Electrical Check</td>
+                        <td>Fleet In-House Garage</td>
+                        <td>02 Sep 2026</td>
+                        <td>02 Sep 2026</td>
+                        <td>Rs. 950</td>
+                        <td>Headlamp bulb replacement and battery test</td>
+                        <td><span class="badge status-completed">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>MT-308</strong></td>
+                        <td>Honda Activa 6G (UP-85-AC-7788)</td>
+                        <td>General Servicing</td>
+                        <td>Speedway Honda Workshop</td>
+                        <td>28 Aug 2026</td>
+                        <td>29 Aug 2026</td>
+                        <td>Rs. 750</td>
+                        <td>Engine oil change and brake wire lubrication</td>
+                        <td><span class="badge status-completed">Completed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="form-card" id="log-service">
+            <h3>Schedule Vehicle Maintenance</h3>
+            <p>Send a fleet vehicle for periodic servicing, inspection, or mechanical repair</p>
+            <form action="#" method="get" onsubmit="return false;">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Select Fleet Vehicle</label>
+                        <select required>
+                            <option value="">-- Choose Vehicle --</option>
+                            <option>Tata Harrier (UP-85-TH-8899)</option>
+                            <option>Toyota Fortuner (UP-85-TF-9999)</option>
+                            <option>Hyundai Creta (UP-85-AB-1234)</option>
+                            <option>Mahindra Thar (UP-85-TR-4400)</option>
+                            <option>Honda City (UP-85-HC-3344)</option>
+                            <option>Hyundai Verna (UP-85-HV-5566)</option>
+                            <option>Maruti Suzuki Swift (UP-85-SW-5678)</option>
+                            <option>Tata Altroz (UP-85-TA-2211)</option>
+                            <option>Royal Enfield Classic (UP-85-RE-9012)</option>
+                            <option>Honda Activa 6G (UP-85-AC-7788)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Service Category</label>
+                        <select required>
+                            <option>Periodic Routine Service</option>
+                            <option>Brake & Suspension Repairs</option>
+                            <option>Engine Diagnostics & Oil Change</option>
+                            <option>Wheel Balancing & Alignment</option>
+                            <option>Air Conditioning Overhaul</option>
+                            <option>Body & Paint Touchup</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Service Center / Workshop</label>
+                        <input type="text" placeholder="e.g. Authorized Tata Service Mathura" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Date Sent In</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Estimated Cost (Rs.)</label>
+                        <input type="number" placeholder="e.g. 4500" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Work Description / Defects</label>
+                        <input type="text" placeholder="e.g. Brake vibration at high speeds, 40k km service">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="reset" class="btn-secondary">Reset Form</button>
+                    <button type="submit" class="btn-primary">Submit Service Request</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 FleetDrive System - Mini Project Group 14.</p>
+            <div class="footer-links">
+                <a href="vehicles.html">Vehicles</a>
+                <a href="bookings.html">Bookings</a>
+                <a href="maintenance.html">Maintenance</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

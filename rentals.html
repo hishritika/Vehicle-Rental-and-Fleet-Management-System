@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rentals - FleetDrive</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img class="img" src="images/image.png" alt="">
+                Fleet<span>Drive</span>
+            </a>
+            <nav class="navbar">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="vehicles.html" class="nav-link">Vehicles</a>
+                <a href="customers.html" class="nav-link">Customers</a>
+                <a href="bookings.html" class="nav-link">Bookings</a>
+                <a href="rentals.html" class="nav-link active">Rentals</a>
+                <a href="maintenance.html" class="nav-link">Maintenance</a>
+                <a href="payments.html" class="nav-link">Payments</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="section-title">
+            <h2>Fleet Rental Dispatches</h2>
+            <p>On-road vehicle status, odometer tracking, security deposits, and return inspections</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">10</div>
+                <div class="stat-label">Vehicles On Road</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Due For Return Today</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Overdue Rentals</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">Rs. 42,000</div>
+                <div class="stat-label">Active Deposits Held</div>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <div class="filter-bar-left">
+                <input type="text" class="search-box" placeholder="Search rental ID, customer, plate...">
+                <select class="filter-select">
+                    <option value="">All Statuses</option>
+                    <option value="active">Active / On Road (10)</option>
+                    <option value="returned">Returned</option>
+                </select>
+                <select class="filter-select">
+                    <option value="">All Dispatch Hubs</option>
+                    <option value="cantt">Mathura Cantt</option>
+                    <option value="junction">Mathura Junction</option>
+                    <option value="highway">Highway Hub</option>
+                    <option value="vrindavan">Vrindavan Hub</option>
+                </select>
+            </div>
+            <a href="#dispatch-vehicle" class="btn-primary">+ Dispatch Vehicle</a>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rental ID</th>
+                        <th>Customer</th>
+                        <th>Vehicle & Plate</th>
+                        <th>Pickup Hub</th>
+                        <th>Start Date</th>
+                        <th>Return Date</th>
+                        <th>Start Odo</th>
+                        <th>Security Deposit</th>
+                        <th>Total Rent</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>RN-201</strong></td>
+                        <td>Rahul Sharma</td>
+                        <td>Hyundai Creta (UP-85-AB-1234)</td>
+                        <td>Mathura Cantt</td>
+                        <td>15 Sep 2026</td>
+                        <td>19 Sep 2026</td>
+                        <td>24,120 km</td>
+                        <td>Rs. 5,000</td>
+                        <td>Rs. 12,800</td>
+                        <td><span class="badge status-active">On Road</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>RN-202</strong></td>
+                        <td>Sneha Patel</td>
+                        <td>Maruti Suzuki Swift (UP-85-SW-5678)</td>
+                        <td>Vrindavan Hub</td>
+                        <td>16 Sep 2026</td>
+                        <td>18 Sep 2026</td>
+                        <td>18,450 km</td>
+                        <td>Rs. 3,000</td>
+                        <td>Rs. 3,600</td>
+                        <td><span class="badge status-completed">Returned</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>RN-203</strong></td>
+                        <td>Vikram Singh</td>
+                        <td>Royal Enfield Classic (UP-85-RE-9012)</td>
+                        <td>Mathura Cantt</td>
+                        <td>14 Sep 2026</td>
+                        <td>17 Sep 2026</td>
+                        <td>8,900 km</td>
+                        <td>Rs. 2,000</td>
+                        <td>Rs. 3,600</td>
+                        <td><span class="badge status-completed">Returned</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>RN-204</strong></td>
+                        <td>Priya Verma</td>
+                        <td>Honda City (UP-85-HC-3344)</td>
+                        <td>Mathura Junction</td>
+                        <td>18 Sep 2026</td>
+                        <td>21 Sep 2026</td>
+                        <td>31,200 km</td>
+                        <td>Rs. 4,000</td>
+                        <td>Rs. 7,800</td>
+                        <td><span class="badge status-active">On Road</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>RN-205</strong></td>
+                        <td>Rohit Mehra</td>
+                        <td>Toyota Fortuner (UP-85-TF-9999)</td>
+                        <td>Highway Hub</td>
+                        <td>17 Sep 2026</td>
+                        <td>20 Sep 2026</td>
+                        <td>42,100 km</td>
+                        <td>Rs. 10,000</td>
+                        <td>Rs. 16,500</td>
+                        <td><span class="badge status-active">On Road</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>RN-206</strong></td>
+                        <td>Deepak Sharma</td>
+                        <td>Honda Activa 6G (UP-85-AC-7788)</td>
+                        <td>Station Hub</td>
+                        <td>18 Sep 2026</td>
+                        <td>20 Sep 2026</td>
+                        <td>5,420 km</td>
+                        <td>Rs. 1,000</td>
+                        <td>Rs. 1,200</td>
+                        <td><span class="badge status-active">On Road</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>RN-207</strong></td>
+                        <td>Ananya Roy</td>
+                        <td>Hyundai Verna (UP-85-HV-5566)</td>
+                        <td>Mathura Junction</td>
+                        <td>17 Sep 2026</td>
+                        <td>20 Sep 2026</td>
+                        <td>19,800 km</td>
+                        <td>Rs. 4,000</td>
+                        <td>Rs. 8,400</td>
+                        <td><span class="badge status-active">On Road</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>RN-208</strong></td>
+                        <td>Pooja Mishra</td>
+                        <td>Tata Altroz (UP-85-TA-2211)</td>
+                        <td>Mathura Cantt</td>
+                        <td>13 Sep 2026</td>
+                        <td>15 Sep 2026</td>
+                        <td>12,300 km</td>
+                        <td>Rs. 3,000</td>
+                        <td>Rs. 3,800</td>
+                        <td><span class="badge status-completed">Returned</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="form-card" id="dispatch-vehicle">
+            <h3>Vehicle Dispatch Handover</h3>
+            <p>Log outbound vehicle handover inspection, odometer reading, and security deposit</p>
+            <form action="#" method="get" onsubmit="return false;">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Booking Reference</label>
+                        <input type="text" placeholder="e.g. BK-101" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Vehicle</label>
+                        <select required>
+                            <option value="">-- Choose Fleet Vehicle --</option>
+                            <option>Hyundai Creta (UP-85-AB-1234)</option>
+                            <option>Mahindra Thar (UP-85-TR-4400)</option>
+                            <option>Toyota Fortuner (UP-85-TF-9999)</option>
+                            <option>Honda City (UP-85-HC-3344)</option>
+                            <option>Hyundai Verna (UP-85-HV-5566)</option>
+                            <option>Maruti Suzuki Swift (UP-85-SW-5678)</option>
+                            <option>Tata Altroz (UP-85-TA-2211)</option>
+                            <option>Royal Enfield Classic (UP-85-RE-9012)</option>
+                            <option>Honda Activa 6G (UP-85-AC-7788)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Odometer (km)</label>
+                        <input type="number" placeholder="e.g. 24500" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Fuel Tank Level</label>
+                        <select required>
+                            <option>100% Full Tank</option>
+                            <option>75% Tank</option>
+                            <option>50% Tank</option>
+                            <option>25% Tank</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Security Deposit (Rs.)</label>
+                        <input type="number" placeholder="e.g. 5000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Dispatch Officer / Hub</label>
+                        <input type="text" placeholder="e.g. Officer K. Singh (Mathura Cantt)" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="reset" class="btn-secondary">Reset Form</button>
+                    <button type="submit" class="btn-primary">Complete Handover & Dispatch</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 FleetDrive System - Mini Project Group 14.</p>
+            <div class="footer-links">
+                <a href="vehicles.html">Vehicles</a>
+                <a href="bookings.html">Bookings</a>
+                <a href="maintenance.html">Maintenance</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
