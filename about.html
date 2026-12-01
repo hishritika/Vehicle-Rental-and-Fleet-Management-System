@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About FleetDrive — Self-Drive Rentals in Mathura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main class="container section">
+    <div style="max-width:780px;">
+      <h1>About FleetDrive</h1>
+      <p class="text-muted" style="margin-top:12px;">
+        FleetDrive is a self-drive vehicle rental and fleet management platform built for travellers and residents across Mathura and Vrindavan. Our fleet spans 45 vehicles across SUVs, sedans, hatchbacks, and two-wheelers.
+      </p>
+      <div class="steps-grid" style="margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+        <div class="step-card">
+          <h4>45 Fleet Vehicles</h4>
+          <p class="text-sm text-muted" style="margin-top:6px;">Regularly serviced hatchbacks, executive sedans, 4x4 SUVs, and city two-wheelers.</p>
+        </div>
+        <div class="step-card">
+          <h4>4 Mathura Hubs</h4>
+          <p class="text-sm text-muted" style="margin-top:6px;">Pick up from Mathura Cantt, Railway Junction, NH-19 Highway Hub, or Vrindavan Hub.</p>
+        </div>
+        <div class="step-card">
+          <h4>Live Operations</h4>
+          <p class="text-sm text-muted" style="margin-top:6px;">Every customer booking syncs directly with our fleet operations team for fast dispatch.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module">
+    import { initCustomerLayout } from './js/user/layout.js';
+    initCustomerLayout({ activeNav: 'about' });
+  </script>
+</body>
+</html>
+

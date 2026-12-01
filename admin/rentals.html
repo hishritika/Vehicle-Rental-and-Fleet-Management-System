@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rentals (Dispatch &amp; Return) — FleetDrive Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar"></aside>
+    <div class="admin-sidebar-backdrop" id="adminSidebarBackdrop"></div>
+
+    <div class="admin-main">
+      <header class="admin-topbar" id="adminTopbar"></header>
+
+      <main class="admin-content">
+        <section class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+          <div class="kpi-card">
+            <span class="kpi-label">Ready for Dispatch</span>
+            <span class="kpi-value" id="rnReadyCount">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Active On Road</span>
+            <span class="kpi-value" id="rnActiveCount" style="color:var(--color-secondary);">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Overdue Returns</span>
+            <span class="kpi-value" id="rnOverdueCount" style="color:var(--color-danger);">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Deposits Held</span>
+            <span class="kpi-value" id="rnDepositsHeld">₹0</span>
+          </div>
+        </section>
+
+        <!-- Confirmed Bookings Ready for Check-Out -->
+        <section class="card card-padded">
+          <h4 style="margin-bottom:12px;">Ready for Check-Out (Confirmed Bookings)</h4>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Booking</th>
+                  <th>Customer</th>
+                  <th>Vehicle</th>
+                  <th>Pickup Hub &amp; Time</th>
+                  <th>Deposit</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="readyDispatchBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Active On-Trip Rentals -->
+        <section class="card card-padded">
+          <h4 style="margin-bottom:12px;">Active Trips (Check-In / Return)</h4>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Rental ID</th>
+                  <th>Booking</th>
+                  <th>Customer &amp; Vehicle</th>
+                  <th>Checkout Odo / Fuel</th>
+                  <th>Due Return</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="activeRentalsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Completed Rental History -->
+        <section class="card card-padded">
+          <h4 style="margin-bottom:12px;">Completed Return Logs</h4>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Rental ID</th>
+                  <th>Booking</th>
+                  <th>Vehicle</th>
+                  <th>Odo (Out &rarr; In)</th>
+                  <th>Late Fee</th>
+                  <th>Deposit Refunded</th>
+                  <th>Handled By</th>
+                </tr>
+              </thead>
+              <tbody id="completedRentalsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Check-Out Modal -->
+  <div class="modal-backdrop" id="checkoutModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+      <div class="modal-header">
+        <h4 id="coTitle">Vehicle Check-Out (Dispatch)</h4>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeCoBtn">&times;</button>
+      </div>
+      <form id="checkoutForm">
+        <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="text-sm text-muted" id="coSummary"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="form-group">
+              <label class="form-label" for="coOdo">Checkout Odometer (km)</label>
+              <input type="number" id="coOdo" class="form-control" required min="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="coFuel">Fuel Level</label>
+              <select id="coFuel" class="form-control">
+                <option value="100%">100% Full</option>
+                <option value="75%">75%</option>
+                <option value="50%">50%</option>
+                <option value="25%">25%</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="coOfficer">Handed Over By</label>
+            <input type="text" id="coOfficer" class="form-control" required value="Officer K. Singh">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="coNotes">Pre-trip Inspection / Photos Note</label>
+            <input type="text" id="coNotes" class="form-control" placeholder="e.g. No scratches, 4 photos captured">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelCoBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Dispatch Vehicle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Check-In Modal -->
+  <div class="modal-backdrop" id="checkinModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="ciTitle">
+      <div class="modal-header">
+        <h4 id="ciTitle">Vehicle Check-In (Return)</h4>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeCiBtn">&times;</button>
+      </div>
+      <form id="checkinForm">
+        <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="text-sm text-muted" id="ciSummary"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="form-group">
+              <label class="form-label" for="ciOdo">Return Odometer (km)</label>
+              <input type="number" id="ciOdo" class="form-control" required min="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ciFuel">Return Fuel Level</label>
+              <select id="ciFuel" class="form-control">
+                <option value="100%">100% Full</option>
+                <option value="75%">75%</option>
+                <option value="50%">50%</option>
+                <option value="25%">25%</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="form-group">
+              <label class="form-label" for="ciLateFee">Late Fee (₹150/hr overdue)</label>
+              <input type="number" id="ciLateFee" class="form-control" min="0" value="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ciRefund">Security Deposit Refund (₹)</label>
+              <input type="number" id="ciRefund" class="form-control" min="0" value="0">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ciDamage">Damage / Inspection Notes</label>
+            <textarea id="ciDamage" class="form-control" rows="2" placeholder="None"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelCiBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Complete Return &amp; Refund</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="../js/admin/rentals.js"></script>
+</body>
+</html>
+

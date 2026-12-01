@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehicle Details — FleetDrive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main class="container" style="padding-top:24px;">
+    <nav class="text-sm text-muted" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> &rsaquo;
+      <a href="vehicles.html">Vehicles</a> &rsaquo;
+      <span id="breadcrumbName">Details</span>
+    </nav>
+
+    <div id="vehicleDetailMount"></div>
+
+    <section class="section" style="padding-top:24px;">
+      <div class="section-header">
+        <div>
+          <h3>Similar vehicles</h3>
+          <p class="text-sm">Other options in the same category</p>
+        </div>
+      </div>
+      <div class="vehicles-grid" id="similarGrid"></div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="js/user/vehicle-detail.js"></script>
+</body>
+</html>
+

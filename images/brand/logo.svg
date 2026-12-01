@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" width="180" height="40" fill="none" role="img" aria-label="FleetDrive">
+  <!-- Steering wheel / motion mark -->
+  <rect x="2" y="4" width="32" height="32" rx="8" fill="#0B1220"/>
+  <circle cx="18" cy="20" r="9.5" stroke="#F97316" stroke-width="2.4"/>
+  <circle cx="18" cy="20" r="2.5" fill="#FFFFFF"/>
+  <path d="M9.5 18.5H15.5M20.5 18.5H26.5M18 22.5V29" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <!-- Wordmark -->
+  <text x="44" y="26" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.4" fill="#0B1220">Fleet<tspan fill="#F97316">Drive</tspan></text>
+</svg>
+

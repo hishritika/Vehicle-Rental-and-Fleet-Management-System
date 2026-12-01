@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — FleetDrive Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar"></aside>
+    <div class="admin-sidebar-backdrop" id="adminSidebarBackdrop"></div>
+
+    <div class="admin-main">
+      <header class="admin-topbar" id="adminTopbar"></header>
+
+      <main class="admin-content">
+        <!-- 8 Live KPI Cards -->
+        <section class="kpi-grid" aria-label="Key performance indicators">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Vehicles</span>
+            <span class="kpi-value" id="kpiTotalVehicles">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Available Now</span>
+            <span class="kpi-value" id="kpiAvailableNow" style="color:var(--color-available);">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">On Trip</span>
+            <span class="kpi-value" id="kpiOnTrip" style="color:var(--color-secondary);">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">In Maintenance</span>
+            <span class="kpi-value" id="kpiMaintenance" style="color:var(--color-danger);">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Pending Approvals</span>
+            <span class="kpi-value" id="kpiPending" style="color:var(--color-pending);">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Today's Pickups</span>
+            <span class="kpi-value" id="kpiPickupsToday">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Today's Returns</span>
+            <span class="kpi-value" id="kpiReturnsToday">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Revenue This Month</span>
+            <span class="kpi-value" id="kpiMonthRevenue">₹0</span>
+          </div>
+        </section>
+
+        <!-- 3 Chart.js Charts -->
+        <section class="charts-grid" aria-label="Fleet analytics charts">
+          <div class="chart-card">
+            <h4>Revenue (Last 6 Months)</h4>
+            <div class="chart-box"><canvas id="revenueChart"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h4>Bookings by Category</h4>
+            <div class="chart-box"><canvas id="categoryChart"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h4>Fleet Utilisation %</h4>
+            <div class="chart-box"><canvas id="utilisationChart"></canvas></div>
+          </div>
+        </section>
+
+        <!-- Needs Attention Panels -->
+        <section class="attention-grid" aria-label="Needs attention">
+          <div class="card card-padded" id="pending-section">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h4>Pending Booking Requests</h4>
+              <a href="bookings.html" class="text-xs" style="color:var(--color-secondary);font-weight:600;">View all &rarr;</a>
+            </div>
+            <div class="attention-list" id="pendingBookingsList"></div>
+          </div>
+
+          <div class="card card-padded">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h4>Overdue Returns</h4>
+              <a href="rentals.html" class="text-xs" style="color:var(--color-secondary);font-weight:600;">Manage rentals &rarr;</a>
+            </div>
+            <div class="attention-list" id="overdueReturnsList"></div>
+          </div>
+
+          <div class="card card-padded">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h4>Service / Insurance / PUC Due (15d)</h4>
+              <a href="maintenance.html" class="text-xs" style="color:var(--color-secondary);font-weight:600;">Maintenance &rarr;</a>
+            </div>
+            <div class="attention-list" id="dueComplianceList"></div>
+          </div>
+
+          <div class="card card-padded">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h4>Unverified Customer KYC</h4>
+              <a href="customers.html" class="text-xs" style="color:var(--color-secondary);font-weight:600;">All customers &rarr;</a>
+            </div>
+            <div class="attention-list" id="pendingKycList"></div>
+          </div>
+        </section>
+
+        <!-- Recent Activity Feed -->
+        <section class="card card-padded">
+          <h4 style="margin-bottom:12px;">Recent Activity Feed</h4>
+          <div class="attention-list" id="activityFeedList"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reject Reason Modal -->
+  <div class="modal-backdrop" id="rejectModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="rejectModalTitle">
+      <div class="modal-header">
+        <h4 id="rejectModalTitle">Reject Booking</h4>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeRejectModalBtn">&times;</button>
+      </div>
+      <form id="rejectForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="rejectReasonInput">Reason for rejection (visible to customer)</label>
+            <textarea id="rejectReasonInput" class="form-control" rows="3" required placeholder="e.g. Driving licence expired or vehicle unavailable"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelRejectBtn">Cancel</button>
+          <button type="submit" class="btn btn-danger">Confirm Rejection</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../js/vendor/chart.umd.min.js"></script>
+  <script type="module" src="../js/admin/dashboard.js"></script>
+</body>
+</html>
+

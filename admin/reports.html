@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports &amp; Settings — FleetDrive Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar"></aside>
+    <div class="admin-sidebar-backdrop" id="adminSidebarBackdrop"></div>
+
+    <div class="admin-main">
+      <header class="admin-topbar" id="adminTopbar"></header>
+
+      <main class="admin-content">
+        <div class="admin-toolbar no-print">
+          <div class="admin-toolbar-filters">
+            <label class="text-sm text-muted" for="repFrom">From:</label>
+            <input type="date" id="repFrom" class="form-control" style="width:auto;">
+            <label class="text-sm text-muted" for="repTo">To:</label>
+            <input type="date" id="repTo" class="form-control" style="width:auto;">
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="exportRepCsvBtn">Export CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="printRepBtn">Print Report</button>
+            <button type="button" class="btn btn-danger btn-sm" id="resetDemoBtn">Reset Demo Data</button>
+          </div>
+        </div>
+
+        <section class="attention-grid">
+          <div class="card card-padded">
+            <h4 style="margin-bottom:12px;">Revenue by Category</h4>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Category</th><th>Bookings</th><th>Revenue</th></tr>
+                </thead>
+                <tbody id="repCatBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card card-padded">
+            <h4 style="margin-bottom:12px;">Revenue by Mathura Hub</h4>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Hub</th><th>Bookings</th><th>Revenue</th></tr>
+                </thead>
+                <tbody id="repHubBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card card-padded">
+            <h4 style="margin-bottom:12px;">Top 5 Vehicles by Bookings</h4>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Vehicle</th><th>Trips</th><th>Revenue</th></tr>
+                </thead>
+                <tbody id="repTopVehBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card card-padded">
+            <h4 style="margin-bottom:12px;">Maintenance Cost Summary</h4>
+            <div id="repMaintSummary" style="display:flex;flex-direction:column;gap:8px;font-size:14px;"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="../js/admin/reports.js"></script>
+</body>
+</html>
+

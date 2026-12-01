@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FleetDrive Admin — Staff Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-login-page">
+  <main class="admin-login-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+      <img src="../images/brand/logo.svg" alt="FleetDrive" style="height:34px;">
+      <span class="badge badge-category">Staff Portal</span>
+    </div>
+
+    <h1>FleetDrive Admin</h1>
+    <p class="text-sm text-muted" style="margin-top:4px;margin-bottom:20px;">
+      Authorized fleet operations &amp; management console.
+    </p>
+
+    <form id="adminLoginForm" novalidate style="display:flex;flex-direction:column;gap:14px;">
+      <div class="form-group">
+        <label class="form-label" for="adminEmail">Staff Email</label>
+        <input type="email" id="adminEmail" class="form-control" placeholder="admin@fleetdrive.in" required autocomplete="email">
+        <div class="form-error" id="adminEmailErr"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="adminPassword">Password</label>
+        <div class="input-with-action">
+          <input type="password" id="adminPassword" class="form-control" placeholder="Enter staff password" required autocomplete="current-password">
+          <button type="button" class="input-action-btn" id="toggleAdminPw" aria-label="Show password">
+            <i data-lucide="eye" style="width:16px;height:16px;"></i>
+          </button>
+        </div>
+        <div class="form-error" id="adminPasswordErr"></div>
+      </div>
+
+      <div class="form-error" id="adminFormErr"></div>
+
+      <button type="submit" class="btn btn-primary btn-lg btn-block" id="adminLoginBtn">Sign in to Admin</button>
+    </form>
+
+    <div class="demo-hint-box" style="margin-top:18px;padding:12px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:8px;font-size:12px;color:var(--color-muted);">
+      <strong>Demo Admin Credentials:</strong><br>
+      Email: <code>admin@fleetdrive.in</code> &bull; Password: <code>Admin@123</code>
+    </div>
+
+    <div style="margin-top:16px;text-align:center;">
+      <a href="../index.html" class="text-xs text-muted">&larr; Back to Customer Website</a>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="../js/admin/login.js"></script>
+</body>
+</html>
+
