@@ -6,7 +6,7 @@
 function initAdminDashboard() {
   var session = window.FleetAuth.requireAdminSession();
   if (!session) return;
-  window.FleetNav.renderUnifiedNav({ active: 'admin', adminTab: 'dashboard' });
+  renderAdminHeader('dashboard');
 
   var DB = window.FleetDB;
   var UI = window.FleetUI;

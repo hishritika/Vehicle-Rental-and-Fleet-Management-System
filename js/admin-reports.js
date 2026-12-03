@@ -5,7 +5,7 @@
 function initAdminReports() {
   var session = window.FleetAuth.requireAdminSession();
   if (!session) return;
-  window.FleetNav.renderUnifiedNav({ active: 'admin', adminTab: 'reports' });
+  renderAdminHeader('reports');
 
   var DB = window.FleetDB;
   var UI = window.FleetUI;

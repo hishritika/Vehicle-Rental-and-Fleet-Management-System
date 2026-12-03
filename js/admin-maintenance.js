@@ -5,7 +5,7 @@
 function initAdminMaintenance() {
   var session = window.FleetAuth.requireAdminSession();
   if (!session) return;
-  window.FleetNav.renderUnifiedNav({ active: 'admin', adminTab: 'maintenance' });
+  renderAdminHeader('maintenance');
 
   var DB = window.FleetDB;
   var UI = window.FleetUI;

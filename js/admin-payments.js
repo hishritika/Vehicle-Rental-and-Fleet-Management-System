@@ -5,7 +5,7 @@
 function initAdminPayments() {
   var session = window.FleetAuth.requireAdminSession();
   if (!session) return;
-  window.FleetNav.renderUnifiedNav({ active: 'admin', adminTab: 'payments' });
+  renderAdminHeader('payments');
 
   var DB = window.FleetDB;
   var UI = window.FleetUI;

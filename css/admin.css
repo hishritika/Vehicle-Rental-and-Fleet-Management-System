@@ -8,13 +8,66 @@
   border-bottom: 1px solid #1E293B;
 }
 
-.admin-subnav-inner {
+.admin-header-inner {
+  width: 100%;
+  padding: 12px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 0;
+  gap: 16px;
   flex-wrap: wrap;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.admin-brand-logo {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+.admin-brand-label {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background-color: rgba(249, 115, 22, 0.16);
+  color: #FDBA74;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.admin-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #E2E8F0;
+}
+
+.admin-logout-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background-color: transparent;
+  color: #FCA5A5;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-logout-btn:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+  border-color: #EF4444;
+  color: #FFFFFF;
 }
 
 .admin-subnav-links {

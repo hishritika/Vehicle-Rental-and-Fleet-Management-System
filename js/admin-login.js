@@ -2,8 +2,6 @@
  * FleetDrive — Admin Login Page (js/admin-login.js)
  */
 // Admin login form handlers
-  window.FleetNav.renderUnifiedNav({ active: 'admin' });
-
   var Auth = window.FleetAuth;
   var UI = window.FleetUI;
 

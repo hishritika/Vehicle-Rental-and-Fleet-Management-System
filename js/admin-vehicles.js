@@ -5,7 +5,7 @@
 function initAdminVehicles() {
   var session = window.FleetAuth.requireAdminSession();
   if (!session) return;
-  window.FleetNav.renderUnifiedNav({ active: 'admin', adminTab: 'vehicles' });
+  renderAdminHeader('vehicles');
 
   var DB = window.FleetDB;
   var UI = window.FleetUI;
