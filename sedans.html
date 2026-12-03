@@ -2,11 +2,43 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=vehicles.html?category=sedan">
-  <title>Redirecting to Sedans — FleetDrive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Sedans — FleetDrive</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/user.css">
 </head>
-<body>
-  <script>window.location.replace('vehicles.html?category=sedan');</script>
-  <p>Redirecting to <a href="vehicles.html?category=sedan">Sedans</a>...</p>
+<body data-default-category="sedan">
+  <header id="siteHeader"></header>
+  <main class="container">
+    <div style="padding-top:28px;">
+      <h1>Executive &amp; Comfort Sedans</h1>
+      <p class="text-muted text-sm" style="margin-top:6px;">Smooth city &amp; highway sedans across Mathura hubs</p>
+    </div>
+    <div class="catalog-layout">
+      <aside class="filter-panel" id="filterPanel">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><h4>Filters</h4><button type="button" class="btn btn-ghost btn-sm" id="clearFiltersBtn">Clear all</button><button type="button" class="btn btn-ghost btn-sm mobile-filter-btn" id="closeFilterBtn">&times;</button></div>
+        <div class="form-group"><label class="form-label" for="filterCategory">Category</label><select id="filterCategory" class="form-control"><option value="">All Categories</option><option value="hatchback">Hatchback</option><option value="sedan">Sedan</option><option value="suv">SUV</option><option value="two-wheeler">Two-Wheeler</option></select></div>
+        <div class="form-group"><label class="form-label" for="filterHub">Pickup Hub</label><select id="filterHub" class="form-control"><option value="">All Mathura Hubs</option><option value="Mathura Cantt">Mathura Cantt</option><option value="Mathura Junction">Mathura Junction</option><option value="Highway Hub">Highway Hub</option><option value="Vrindavan Hub">Vrindavan Hub</option></select></div>
+        <div class="form-group"><div style="display:flex;justify-content:space-between;"><label class="form-label" for="filterMaxPrice">Max Price / day</label><span class="text-xs text-muted" id="priceRangeValue">₹6,500</span></div><input type="range" id="filterMaxPrice" min="500" max="6500" step="100" value="6500"></div>
+        <div class="form-group"><label class="form-label" for="filterFuel">Fuel Type</label><select id="filterFuel" class="form-control"><option value="">Any Fuel</option><option value="Petrol">Petrol</option><option value="Diesel">Diesel</option><option value="Hybrid">Hybrid</option></select></div>
+        <div class="form-group"><label class="form-label" for="filterTransmission">Transmission</label><select id="filterTransmission" class="form-control"><option value="">Any Transmission</option><option value="Manual">Manual</option><option value="Automatic">Automatic</option></select></div>
+        <div class="form-group"><label class="form-label" for="filterSeats">Minimum Seats</label><select id="filterSeats" class="form-control"><option value="">Any Seats</option><option value="2">2+ Seats</option><option value="4">4+ Seats</option><option value="5">5+ Seats</option><option value="7">7 Seats</option></select></div>
+        <div class="form-group"><label class="form-label" for="filterBrand">Brand</label><select id="filterBrand" class="form-control"><option value="">All Brands</option></select></div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;"><input type="checkbox" id="filterAvailableOnly"><span>Available only</span></label>
+      </aside>
+      <section>
+        <div class="filter-toolbar">
+          <div style="display:flex;gap:8px;flex:1;min-width:220px;"><button type="button" class="btn btn-secondary mobile-filter-btn" id="openFilterBtn">Filters</button><input type="search" id="searchVehicles" class="form-control" placeholder="Search sedans..." aria-label="Search sedans"></div>
+          <div style="display:flex;align-items:center;gap:12px;"><span class="text-sm text-muted" id="resultsCount"></span><select id="sortVehicles" class="form-control" style="width:auto;" aria-label="Sort"><option value="popular">Sort: Recommended</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option></select></div>
+        </div>
+        <div class="active-chips" id="activeChips"></div>
+        <div class="vehicles-grid" id="vehiclesGrid"></div>
+        <div class="empty-state" id="emptyState" hidden><h4>No vehicles match your filters</h4><button type="button" class="btn btn-primary btn-sm" id="emptyClearBtn" style="margin-top:12px;">Clear all filters</button></div>
+      </section>
+    </div>
+  </main>
+  <footer id="siteFooter"></footer>
+  <script src="js/auth.js"></script><script src="js/seed.js"></script><script src="js/db.js"></script><script src="js/ui.js"></script><script src="js/nav.js"></script><script src="js/vehicles.js"></script>
 </body>
 </html>

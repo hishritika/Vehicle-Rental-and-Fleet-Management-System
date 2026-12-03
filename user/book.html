@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Book &amp; Checkout — FleetDrive</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/user.css">
@@ -20,26 +17,14 @@
       <h1 style="margin-top:6px;">Complete your booking</h1>
     </div>
 
-    <!-- 3-Step Stepper -->
-    <div class="stepper" id="checkoutStepper" aria-label="Booking progress">
-      <div class="stepper-item is-active" data-step="1">
-        <span class="stepper-num">1</span>
-        <span>Trip Details</span>
-      </div>
-      <div class="stepper-item" data-step="2">
-        <span class="stepper-num">2</span>
-        <span>Driver &amp; Licence</span>
-      </div>
-      <div class="stepper-item" data-step="3">
-        <span class="stepper-num">3</span>
-        <span>Payment</span>
-      </div>
+    <div class="stepper" id="checkoutStepper">
+      <div class="stepper-item is-active" data-step="1"><span class="stepper-num">1</span><span>Trip Details</span></div>
+      <div class="stepper-item" data-step="2"><span class="stepper-num">2</span><span>Driver &amp; Licence</span></div>
+      <div class="stepper-item" data-step="3"><span class="stepper-num">3</span><span>Payment</span></div>
     </div>
 
     <div class="detail-layout" style="padding-top:0;">
-      <!-- Left: Active Step Content -->
       <div>
-        <!-- Step 1: Trip Details -->
         <section class="card card-padded" id="step1Panel">
           <h3 style="margin-bottom:16px;">1. Trip Details &amp; Extras</h3>
           <div style="display:flex;flex-direction:column;gap:16px;">
@@ -52,55 +37,21 @@
                 <option value="Vrindavan Hub">Vrindavan Hub</option>
               </select>
             </div>
-
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
-              <div class="form-group">
-                <label class="form-label" for="bookPickup">Pickup Date &amp; Time</label>
-                <input type="datetime-local" id="bookPickup" class="form-control" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="bookReturn">Return Date &amp; Time</label>
-                <input type="datetime-local" id="bookReturn" class="form-control" required>
-              </div>
+              <div class="form-group"><label class="form-label" for="bookPickup">Pickup Date</label><input type="date" id="bookPickup" class="form-control" required></div>
+              <div class="form-group"><label class="form-label" for="bookReturn">Return Date</label><input type="date" id="bookReturn" class="form-control" required></div>
             </div>
-
             <div id="bookAvailAlert"></div>
             <div id="bookSuggestions"></div>
-
             <div>
               <div class="form-label" style="margin-bottom:8px;">Optional Add-ons</div>
-              <div style="display:flex;flex-direction:column;gap:8px;" id="extrasList">
-                <label class="extra-option">
-                  <span style="display:flex;align-items:center;gap:10px;">
-                    <input type="checkbox" value="driver" class="extra-cb">
-                    <span>Chauffeur / Driver</span>
-                  </span>
-                  <strong>₹600 / day</strong>
-                </label>
-                <label class="extra-option">
-                  <span style="display:flex;align-items:center;gap:10px;">
-                    <input type="checkbox" value="zeroDep" class="extra-cb">
-                    <span>Zero-Depreciation Cover</span>
-                  </span>
-                  <strong>₹300 / day</strong>
-                </label>
-                <label class="extra-option">
-                  <span style="display:flex;align-items:center;gap:10px;">
-                    <input type="checkbox" value="childSeat" class="extra-cb">
-                    <span>Child Safety Seat</span>
-                  </span>
-                  <strong>₹150 / day</strong>
-                </label>
-                <label class="extra-option" id="helmetOption">
-                  <span style="display:flex;align-items:center;gap:10px;">
-                    <input type="checkbox" value="helmet" class="extra-cb">
-                    <span>ISI Certified Helmet (Two-wheelers)</span>
-                  </span>
-                  <strong>Free</strong>
-                </label>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <label class="extra-option"><span style="display:flex;align-items:center;gap:10px;"><input type="checkbox" value="driver" class="extra-cb"><span>Chauffeur / Driver</span></span><strong>₹600 / day</strong></label>
+                <label class="extra-option"><span style="display:flex;align-items:center;gap:10px;"><input type="checkbox" value="zeroDep" class="extra-cb"><span>Zero-Depreciation Cover</span></span><strong>₹300 / day</strong></label>
+                <label class="extra-option"><span style="display:flex;align-items:center;gap:10px;"><input type="checkbox" value="childSeat" class="extra-cb"><span>Child Safety Seat</span></span><strong>₹150 / day</strong></label>
+                <label class="extra-option" id="helmetOption"><span style="display:flex;align-items:center;gap:10px;"><input type="checkbox" value="helmet" class="extra-cb"><span>ISI Certified Helmet (Two-wheelers)</span></span><strong>Free</strong></label>
               </div>
             </div>
-
             <div class="form-group">
               <label class="form-label" for="couponInput">Promo Code</label>
               <div style="display:flex;gap:8px;">
@@ -109,47 +60,28 @@
               </div>
               <div class="form-hint" id="couponMsg">Use <strong>WELCOME10</strong> for 10% off base fare &amp; extras.</div>
             </div>
-
             <div style="display:flex;justify-content:flex-end;margin-top:8px;">
               <button type="button" id="toStep2Btn" class="btn btn-primary btn-lg">Continue to Driver Details &rarr;</button>
             </div>
           </div>
         </section>
 
-        <!-- Step 2: Driver Details -->
         <section class="card card-padded" id="step2Panel" hidden>
           <h3 style="margin-bottom:16px;">2. Driver &amp; Driving Licence Details</h3>
           <div style="display:flex;flex-direction:column;gap:14px;">
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
-              <div class="form-group">
-                <label class="form-label" for="driverName">Full Name</label>
-                <input type="text" id="driverName" class="form-control" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="driverPhone">Mobile Number</label>
-                <input type="tel" id="driverPhone" class="form-control" required>
-              </div>
+              <div class="form-group"><label class="form-label" for="driverName">Full Name</label><input type="text" id="driverName" class="form-control" required></div>
+              <div class="form-group"><label class="form-label" for="driverPhone">Mobile Number</label><input type="tel" id="driverPhone" class="form-control" required></div>
             </div>
-
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
-              <div class="form-group">
-                <label class="form-label" for="driverDl">Driving Licence Number</label>
-                <input type="text" id="driverDl" class="form-control" placeholder="e.g. UP-852019004512" required>
-                <div class="form-error" id="driverDlErr"></div>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="driverDlExpiry">Licence Expiry Date</label>
-                <input type="date" id="driverDlExpiry" class="form-control" required>
-                <div class="form-error" id="driverDlExpiryErr"></div>
-              </div>
+              <div class="form-group"><label class="form-label" for="driverDl">Driving Licence Number</label><input type="text" id="driverDl" class="form-control" placeholder="e.g. UP-852019004512" required><div class="form-error" id="driverDlErr"></div></div>
+              <div class="form-group"><label class="form-label" for="driverDlExpiry">Licence Expiry Date</label><input type="date" id="driverDlExpiry" class="form-control" required><div class="form-error" id="driverDlExpiryErr"></div></div>
             </div>
-
-            <label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;cursor:pointer;margin-top:4px;">
+            <label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;cursor:pointer;">
               <input type="checkbox" id="acceptTermsCb" style="margin-top:4px;">
-              <span>I confirm that my Driving Licence is valid and I agree to FleetDrive's rental terms, fuel policy, and refundable security deposit rules.</span>
+              <span>I confirm that my Driving Licence is valid and agree to FleetDrive's rental terms.</span>
             </label>
             <div class="form-error" id="termsErr"></div>
-
             <div style="display:flex;justify-content:space-between;gap:12px;margin-top:8px;">
               <button type="button" id="backTo1Btn" class="btn btn-secondary">&larr; Back</button>
               <button type="button" id="toStep3Btn" class="btn btn-primary btn-lg">Continue to Payment &rarr;</button>
@@ -157,67 +89,33 @@
           </div>
         </section>
 
-        <!-- Step 3: Payment -->
         <section class="card card-padded" id="step3Panel" hidden>
           <h3 style="margin-bottom:6px;">3. Payment (Demo Checkout)</h3>
           <p class="text-sm text-muted" style="margin-bottom:16px;">Select a payment method to confirm your booking request.</p>
-
-          <div class="payment-methods" id="paymentMethodList">
-            <label class="payment-method-card is-selected">
-              <input type="radio" name="payMethod" value="UPI" checked>
-              <span>UPI / QR</span>
-            </label>
-            <label class="payment-method-card">
-              <input type="radio" name="payMethod" value="Card">
-              <span>Credit / Debit Card</span>
-            </label>
-            <label class="payment-method-card">
-              <input type="radio" name="payMethod" value="Cash">
-              <span>Cash at Pickup</span>
-            </label>
+          <div class="payment-methods">
+            <label class="payment-method-card is-selected"><input type="radio" name="payMethod" value="UPI" checked><span>UPI / QR</span></label>
+            <label class="payment-method-card"><input type="radio" name="payMethod" value="Card"><span>Credit / Debit Card</span></label>
+            <label class="payment-method-card"><input type="radio" name="payMethod" value="Cash"><span>Cash at Pickup</span></label>
           </div>
-
           <div id="upiFields" style="margin-top:16px;">
-            <div class="form-group">
-              <label class="form-label" for="upiId">UPI ID</label>
-              <input type="text" id="upiId" class="form-control" placeholder="e.g. rahul@okaxis" value="demo@upi">
-              <div class="form-error" id="payFieldErr"></div>
-            </div>
+            <div class="form-group"><label class="form-label" for="upiId">UPI ID</label><input type="text" id="upiId" class="form-control" value="demo@upi"><div class="form-error" id="payFieldErr"></div></div>
           </div>
-
           <div id="cardFields" hidden style="margin-top:16px;display:flex;flex-direction:column;gap:12px;">
-            <div class="form-group">
-              <label class="form-label" for="cardNumber">Card Number (16 digits)</label>
-              <input type="text" id="cardNumber" class="form-control" placeholder="4111 1111 1111 1234" maxlength="19">
-            </div>
+            <div class="form-group"><label class="form-label" for="cardNumber">Card Number</label><input type="text" id="cardNumber" class="form-control" placeholder="4111 1111 1111 1234" maxlength="19"></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-              <div class="form-group">
-                <label class="form-label" for="cardExpiry">Expiry (MM/YY)</label>
-                <input type="text" id="cardExpiry" class="form-control" placeholder="12/28" maxlength="5">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="cardCvv">CVV</label>
-                <input type="password" id="cardCvv" class="form-control" placeholder="123" maxlength="4">
-              </div>
+              <div class="form-group"><label class="form-label" for="cardExpiry">Expiry (MM/YY)</label><input type="text" id="cardExpiry" class="form-control" placeholder="12/28" maxlength="5"></div>
+              <div class="form-group"><label class="form-label" for="cardCvv">CVV</label><input type="password" id="cardCvv" class="form-control" placeholder="123" maxlength="4"></div>
             </div>
             <div class="form-error" id="cardErr"></div>
           </div>
-
-          <div id="cashNote" hidden class="demo-hint-box" style="margin-top:16px;">
-            You will pay the rental amount and refundable security deposit directly at the pickup hub counter.
-          </div>
-
+          <div id="cashNote" hidden class="demo-hint-box" style="margin-top:16px;">Pay directly at the pickup hub counter.</div>
           <div style="display:flex;justify-content:space-between;gap:12px;margin-top:20px;">
             <button type="button" id="backTo2Btn" class="btn btn-secondary">&larr; Back</button>
             <button type="button" id="payConfirmBtn" class="btn btn-primary btn-lg">Pay &amp; Confirm Booking</button>
           </div>
         </section>
 
-        <!-- Success Screen -->
         <section class="card card-padded" id="successPanel" hidden style="text-align:center;">
-          <div style="width:56px;height:56px;border-radius:50%;background:var(--color-available-bg);color:var(--color-available-text);display:inline-flex;align-items:center;justify-content:center;margin:0 auto 14px;">
-            <i data-lucide="check" style="width:28px;height:28px;"></i>
-          </div>
           <h2>Booking Request Submitted!</h2>
           <p class="text-muted text-sm" style="margin-top:6px;">
             Your booking ID is <strong id="successBookingId">BK-000</strong>. Status is currently <strong>Pending</strong> awaiting admin approval.
@@ -225,20 +123,22 @@
           <div id="successSummary" class="demo-hint-box" style="text-align:left;max-width:460px;margin:18px auto;"></div>
           <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px;">
             <a href="dashboard.html" class="btn btn-primary btn-lg">Go to My Bookings</a>
-            <a href="../vehicles.html" class="btn btn-secondary">Browse More Vehicles</a>
+            <a id="viewInvoiceLink" href="invoice.html" class="btn btn-secondary">View Invoice</a>
           </div>
         </section>
       </div>
 
-      <!-- Right: Persistent Order Summary -->
       <aside class="card card-padded detail-booking-card" id="orderSummaryCard"></aside>
     </div>
   </main>
 
   <footer id="siteFooter"></footer>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script type="module" src="../js/user/book.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/seed.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/book.js"></script>
 </body>
 </html>
-

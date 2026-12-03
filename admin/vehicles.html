@@ -4,173 +4,86 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fleet Vehicles — FleetDrive Admin</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/user.css">
   <link rel="stylesheet" href="../css/admin.css">
 </head>
 <body>
-  <div class="admin-shell">
-    <aside class="admin-sidebar" id="adminSidebar"></aside>
-    <div class="admin-sidebar-backdrop" id="adminSidebarBackdrop"></div>
+  <header id="siteHeader"></header>
+  <div id="adminSubnav"></div>
 
-    <div class="admin-main">
-      <header class="admin-topbar" id="adminTopbar"></header>
-
-      <main class="admin-content">
-        <div class="admin-toolbar">
-          <div class="admin-toolbar-filters">
-            <input type="search" id="vehSearch" class="form-control" style="width:240px;" placeholder="Search name, plate, brand..." aria-label="Search fleet vehicles">
-            <select id="vehCatFilter" class="form-control" style="width:auto;" aria-label="Filter by category">
-              <option value="">All Categories</option>
-              <option value="suv">SUV</option>
-              <option value="sedan">Sedan</option>
-              <option value="hatchback">Hatchback</option>
-              <option value="two-wheeler">Two-Wheeler</option>
-            </select>
-            <select id="vehStatusFilter" class="form-control" style="width:auto;" aria-label="Filter by status">
-              <option value="">All Statuses</option>
-              <option value="available">Available</option>
-              <option value="booked">Booked</option>
-              <option value="on-trip">On Trip</option>
-              <option value="maintenance">Maintenance</option>
-              <option value="inactive">Inactive</option>
-            </select>
-            <select id="vehHubFilter" class="form-control" style="width:auto;" aria-label="Filter by hub">
-              <option value="">All Hubs</option>
-              <option value="Mathura Cantt">Mathura Cantt</option>
-              <option value="Mathura Junction">Mathura Junction</option>
-              <option value="Highway Hub">Highway Hub</option>
-              <option value="Vrindavan Hub">Vrindavan Hub</option>
-            </select>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <button type="button" class="btn btn-secondary btn-sm" id="toggleViewBtn">Grid View</button>
-            <button type="button" class="btn btn-primary btn-sm" id="addVehicleBtn">+ Add Vehicle</button>
-          </div>
-        </div>
-
-        <div class="table-wrap" id="vehTableWrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>ID &amp; Vehicle</th>
-                <th>Category</th>
-                <th>Plate</th>
-                <th>Hub</th>
-                <th>Rate/Day</th>
-                <th>Odometer</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="vehTableBody"></tbody>
-          </table>
-        </div>
-
-        <div id="vehGridWrap" hidden style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;"></div>
-      </main>
-    </div>
-  </div>
-
-  <!-- Add / Edit Vehicle Side Drawer -->
-  <div class="drawer-backdrop" id="vehDrawer" hidden>
-    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="vehDrawerTitle">
-      <div class="drawer-header">
-        <h4 id="vehDrawerTitle">Add Vehicle</h4>
-        <button type="button" class="btn btn-ghost btn-sm" id="closeVehDrawerBtn">&times;</button>
+  <main class="container admin-content">
+    <div class="admin-toolbar">
+      <div class="admin-toolbar-filters">
+        <input type="search" id="vehSearch" class="form-control" style="width:240px;" placeholder="Search name, plate, brand..." aria-label="Search fleet vehicles">
+        <select id="vehCatFilter" class="form-control" style="width:auto;" aria-label="Filter by category">
+          <option value="">All Categories</option>
+          <option value="suv">SUV</option>
+          <option value="sedan">Sedan</option>
+          <option value="hatchback">Hatchback</option>
+          <option value="two-wheeler">Two-Wheeler</option>
+        </select>
+        <select id="vehStatusFilter" class="form-control" style="width:auto;" aria-label="Filter by status">
+          <option value="">All Statuses</option>
+          <option value="available">Available</option>
+          <option value="booked">Booked</option>
+          <option value="on-trip">On Trip</option>
+          <option value="maintenance">Maintenance</option>
+          <option value="inactive">Inactive</option>
+        </select>
+        <select id="vehHubFilter" class="form-control" style="width:auto;" aria-label="Filter by hub">
+          <option value="">All Hubs</option>
+          <option value="Mathura Cantt">Mathura Cantt</option>
+          <option value="Mathura Junction">Mathura Junction</option>
+          <option value="Highway Hub">Highway Hub</option>
+          <option value="Vrindavan Hub">Vrindavan Hub</option>
+        </select>
       </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="toggleViewBtn">Grid View</button>
+        <button type="button" class="btn btn-primary btn-sm" id="addVehicleBtn">+ Add Vehicle</button>
+      </div>
+    </div>
+
+    <div class="table-wrap" id="vehTableWrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>ID &amp; Vehicle</th><th>Category</th><th>Plate</th><th>Hub</th><th>Rate/Day</th><th>Odometer</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="vehTableBody"></tbody>
+      </table>
+    </div>
+
+    <div id="vehGridWrap" hidden style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;"></div>
+  </main>
+
+  <div class="drawer-backdrop" id="vehDrawer" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-header"><h4 id="vehDrawerTitle">Add Vehicle</h4><button type="button" class="btn btn-ghost btn-sm" id="closeVehDrawerBtn">&times;</button></div>
       <form id="vehForm" class="drawer-body" style="display:flex;flex-direction:column;gap:12px;">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <div class="form-group">
-            <label class="form-label" for="vfBrand">Brand</label>
-            <input type="text" id="vfBrand" class="form-control" required placeholder="e.g. Hyundai">
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="vfModel">Model</label>
-            <input type="text" id="vfModel" class="form-control" required placeholder="e.g. Creta SX">
-          </div>
+          <div class="form-group"><label class="form-label" for="vfBrand">Brand</label><input type="text" id="vfBrand" class="form-control" required></div>
+          <div class="form-group"><label class="form-label" for="vfModel">Model</label><input type="text" id="vfModel" class="form-control" required></div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <div class="form-group">
-            <label class="form-label" for="vfCategory">Category</label>
-            <select id="vfCategory" class="form-control">
-              <option value="suv">SUV</option>
-              <option value="sedan">Sedan</option>
-              <option value="hatchback">Hatchback</option>
-              <option value="two-wheeler">Two-Wheeler</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="vfHub">Hub</label>
-            <select id="vfHub" class="form-control">
-              <option value="Mathura Cantt">Mathura Cantt</option>
-              <option value="Mathura Junction">Mathura Junction</option>
-              <option value="Highway Hub">Highway Hub</option>
-              <option value="Vrindavan Hub">Vrindavan Hub</option>
-            </select>
-          </div>
+          <div class="form-group"><label class="form-label" for="vfCategory">Category</label><select id="vfCategory" class="form-control"><option value="suv">SUV</option><option value="sedan">Sedan</option><option value="hatchback">Hatchback</option><option value="two-wheeler">Two-Wheeler</option></select></div>
+          <div class="form-group"><label class="form-label" for="vfHub">Hub</label><select id="vfHub" class="form-control"><option value="Mathura Cantt">Mathura Cantt</option><option value="Mathura Junction">Mathura Junction</option><option value="Highway Hub">Highway Hub</option><option value="Vrindavan Hub">Vrindavan Hub</option></select></div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <div class="form-group">
-            <label class="form-label" for="vfPlate">Registration No.</label>
-            <input type="text" id="vfPlate" class="form-control" required placeholder="UP-85-XX-1234">
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="vfPrice">Price / Day (₹)</label>
-            <input type="number" id="vfPrice" class="form-control" min="200" required>
-          </div>
+          <div class="form-group"><label class="form-label" for="vfPlate">Registration No.</label><input type="text" id="vfPlate" class="form-control" required></div>
+          <div class="form-group"><label class="form-label" for="vfPrice">Price / Day (₹)</label><input type="number" id="vfPrice" class="form-control" min="200" required></div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
-          <div class="form-group">
-            <label class="form-label" for="vfSeats">Seats</label>
-            <input type="number" id="vfSeats" class="form-control" min="1" max="12" value="5" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="vfFuel">Fuel</label>
-            <select id="vfFuel" class="form-control">
-              <option value="Petrol">Petrol</option>
-              <option value="Diesel">Diesel</option>
-              <option value="Hybrid">Hybrid</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="vfTrans">Transmission</label>
-            <select id="vfTrans" class="form-control">
-              <option value="Manual">Manual</option>
-              <option value="Automatic">Automatic</option>
-            </select>
-          </div>
+          <div class="form-group"><label class="form-label" for="vfSeats">Seats</label><input type="number" id="vfSeats" class="form-control" min="1" max="12" value="5" required></div>
+          <div class="form-group"><label class="form-label" for="vfFuel">Fuel</label><select id="vfFuel" class="form-control"><option value="Petrol">Petrol</option><option value="Diesel">Diesel</option><option value="Hybrid">Hybrid</option></select></div>
+          <div class="form-group"><label class="form-label" for="vfTrans">Transmission</label><select id="vfTrans" class="form-control"><option value="Manual">Manual</option><option value="Automatic">Automatic</option></select></div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <div class="form-group">
-            <label class="form-label" for="vfOdo">Odometer (km)</label>
-            <input type="number" id="vfOdo" class="form-control" min="0" value="10000" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="vfStatus">Status</label>
-            <select id="vfStatus" class="form-control">
-              <option value="available">Available</option>
-              <option value="booked">Booked</option>
-              <option value="on-trip">On Trip</option>
-              <option value="maintenance">Maintenance</option>
-              <option value="inactive">Inactive</option>
-            </select>
-          </div>
+          <div class="form-group"><label class="form-label" for="vfOdo">Odometer (km)</label><input type="number" id="vfOdo" class="form-control" min="0" value="10000" required></div>
+          <div class="form-group"><label class="form-label" for="vfStatus">Status</label><select id="vfStatus" class="form-control"><option value="available">Available</option><option value="booked">Booked</option><option value="on-trip">On Trip</option><option value="maintenance">Maintenance</option><option value="inactive">Inactive</option></select></div>
         </div>
-        <div class="form-group">
-          <label class="form-label" for="vfImageSelect">Image Path (or upload below)</label>
-          <select id="vfImageSelect" class="form-control"></select>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="vfImageUpload">Upload Custom Photo (resized to 800px JPEG)</label>
-          <input type="file" id="vfImageUpload" class="form-control" accept="image/*">
-        </div>
-        <div class="vehicle-media" style="border-radius:8px;">
-          <img id="vfPreviewImg" src="../images/vehicles/hyundai-creta.jpg" alt="Vehicle preview">
-        </div>
+        <div class="form-group"><label class="form-label" for="vfImageSelect">Image Path</label><select id="vfImageSelect" class="form-control"></select></div>
+        <div class="vehicle-media" style="border-radius:8px;"><img id="vfPreviewImg" src="../images/vehicles/hyundai-creta.jpg" alt="Vehicle preview"></div>
         <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:12px;">
           <button type="button" class="btn btn-secondary" id="cancelVehDrawerBtn">Cancel</button>
           <button type="submit" class="btn btn-primary">Save Vehicle</button>
@@ -179,19 +92,13 @@
     </div>
   </div>
 
-  <!-- Vehicle History Modal -->
-  <div class="modal-backdrop" id="vehHistoryModal" hidden>
-    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="vehHistTitle">
-      <div class="modal-header">
-        <h4 id="vehHistTitle">Vehicle History</h4>
-        <button type="button" class="btn btn-ghost btn-sm" id="closeVehHistBtn">&times;</button>
-      </div>
-      <div class="modal-body" id="vehHistBody"></div>
-    </div>
-  </div>
+  <footer id="siteFooter"></footer>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script type="module" src="../js/admin/vehicles.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/seed.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/admin-vehicles.js"></script>
 </body>
 </html>
-

@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Profile &amp; KYC — FleetDrive</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/user.css">
@@ -28,23 +25,12 @@
         <h4 style="margin-bottom:16px;">Personal &amp; Licence Details</h4>
         <form id="profileForm" style="display:flex;flex-direction:column;gap:14px;">
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
-            <div class="form-group">
-              <label class="form-label" for="profName">Full Name</label>
-              <input type="text" id="profName" class="form-control" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="profEmail">Email Address</label>
-              <input type="email" id="profEmail" class="form-control" disabled>
-            </div>
+            <div class="form-group"><label class="form-label" for="profName">Full Name</label><input type="text" id="profName" class="form-control" required></div>
+            <div class="form-group"><label class="form-label" for="profEmail">Email Address</label><input type="email" id="profEmail" class="form-control" disabled></div>
           </div>
-
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
-            <div class="form-group">
-              <label class="form-label" for="profPhone">Phone Number</label>
-              <input type="tel" id="profPhone" class="form-control" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="profHub">Preferred Hub</label>
+            <div class="form-group"><label class="form-label" for="profPhone">Phone Number</label><input type="tel" id="profPhone" class="form-control" required></div>
+            <div class="form-group"><label class="form-label" for="profHub">Preferred Hub</label>
               <select id="profHub" class="form-control">
                 <option value="Mathura Cantt">Mathura Cantt</option>
                 <option value="Mathura Junction">Mathura Junction</option>
@@ -53,44 +39,21 @@
               </select>
             </div>
           </div>
-
-          <div class="form-group">
-            <label class="form-label" for="profAddress">Address</label>
-            <input type="text" id="profAddress" class="form-control">
-          </div>
-
+          <div class="form-group"><label class="form-label" for="profAddress">Address</label><input type="text" id="profAddress" class="form-control"></div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
-            <div class="form-group">
-              <label class="form-label" for="profDl">Driving Licence Number</label>
-              <input type="text" id="profDl" class="form-control" placeholder="e.g. UP-852019004512">
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="profDlExp">Licence Expiry Date</label>
-              <input type="date" id="profDlExp" class="form-control">
-            </div>
+            <div class="form-group"><label class="form-label" for="profDl">Driving Licence Number</label><input type="text" id="profDl" class="form-control"></div>
+            <div class="form-group"><label class="form-label" for="profDlExp">Licence Expiry Date</label><input type="date" id="profDlExp" class="form-control"></div>
           </div>
-
-          <div style="margin-top:6px;">
-            <button type="submit" class="btn btn-primary">Save Changes</button>
-          </div>
+          <div><button type="submit" class="btn btn-primary">Save Changes</button></div>
         </form>
       </section>
 
       <aside class="card card-padded">
         <h4 style="margin-bottom:14px;">Change Password</h4>
         <form id="passwordForm" style="display:flex;flex-direction:column;gap:12px;">
-          <div class="form-group">
-            <label class="form-label" for="curPw">Current Password</label>
-            <input type="password" id="curPw" class="form-control" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="newPw">New Password (min 6 chars)</label>
-            <input type="password" id="newPw" class="form-control" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="confPw">Confirm New Password</label>
-            <input type="password" id="confPw" class="form-control" required>
-          </div>
+          <div class="form-group"><label class="form-label" for="curPw">Current Password</label><input type="password" id="curPw" class="form-control" required></div>
+          <div class="form-group"><label class="form-label" for="newPw">New Password (min 6 chars)</label><input type="password" id="newPw" class="form-control" required></div>
+          <div class="form-group"><label class="form-label" for="confPw">Confirm New Password</label><input type="password" id="confPw" class="form-control" required></div>
           <div class="form-error" id="pwErr"></div>
           <button type="submit" class="btn btn-secondary">Update Password</button>
         </form>
@@ -100,8 +63,11 @@
 
   <footer id="siteFooter"></footer>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script type="module" src="../js/user/profile.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/seed.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/profile.js"></script>
 </body>
 </html>
-

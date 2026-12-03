@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Browse Vehicles — FleetDrive</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <title>All Vehicles — FleetDrive</title>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/user.css">
@@ -15,15 +12,12 @@
   <header id="siteHeader"></header>
 
   <main class="container">
-    <div style="padding-top:32px;">
-      <h1>Explore our fleet</h1>
-      <p class="text-muted text-sm" style="margin-top:6px;">
-        Filter by category, hub, price, fuel type, or availability across Mathura
-      </p>
+    <div style="padding-top:28px;">
+      <h1 id="catalogHeading">Explore our fleet</h1>
+      <p class="text-muted text-sm" style="margin-top:6px;">Filter by category, hub, price, fuel type, or availability across Mathura</p>
     </div>
 
     <div class="catalog-layout">
-      <!-- Left Filter Panel (Drawer on mobile) -->
       <aside class="filter-panel" id="filterPanel" aria-label="Vehicle filters">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <h4>Filters</h4>
@@ -106,17 +100,13 @@
         </label>
       </aside>
 
-      <!-- Main Results Area -->
       <section>
         <div class="filter-toolbar">
           <div style="display:flex;gap:8px;flex:1;min-width:220px;">
-            <button type="button" class="btn btn-secondary mobile-filter-btn" id="openFilterBtn">
-              <i data-lucide="sliders-horizontal" style="width:16px;height:16px;"></i> Filters
-            </button>
+            <button type="button" class="btn btn-secondary mobile-filter-btn" id="openFilterBtn">Filters</button>
             <label for="searchVehicles" class="sr-only">Search vehicles</label>
             <input type="search" id="searchVehicles" class="form-control" placeholder="Search model, brand, or plate...">
           </div>
-
           <div style="display:flex;align-items:center;gap:12px;">
             <span class="text-sm text-muted" id="resultsCount">Loading...</span>
             <label for="sortVehicles" class="sr-only">Sort vehicles</label>
@@ -129,11 +119,9 @@
         </div>
 
         <div class="active-chips" id="activeChips"></div>
-
         <div class="vehicles-grid" id="vehiclesGrid"></div>
 
         <div class="empty-state" id="emptyState" hidden>
-          <i data-lucide="car" style="width:40px;height:40px;color:var(--color-muted);margin:0 auto 12px;"></i>
           <h4>No vehicles match your filters</h4>
           <p class="text-sm text-muted" style="margin:8px auto 16px;max-width:360px;">
             Try widening your price range, switching hubs, or clearing active filters.
@@ -146,7 +134,11 @@
 
   <footer id="siteFooter"></footer>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script type="module" src="js/user/vehicles.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/vehicles.js"></script>
 </body>
 </html>

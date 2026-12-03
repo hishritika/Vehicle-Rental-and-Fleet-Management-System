@@ -3,121 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Customers — FleetDrive Admin</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css">
+  <title>Customers &amp; KYC — FleetDrive Admin</title>
   <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/user.css">
   <link rel="stylesheet" href="../css/admin.css">
 </head>
 <body>
-  <div class="admin-shell">
-    <aside class="admin-sidebar" id="adminSidebar"></aside>
-    <div class="admin-sidebar-backdrop" id="adminSidebarBackdrop"></div>
+  <header id="siteHeader"></header>
+  <div id="adminSubnav"></div>
 
-    <div class="admin-main">
-      <header class="admin-topbar" id="adminTopbar"></header>
-
-      <main class="admin-content">
-        <div class="admin-toolbar">
-          <div class="admin-toolbar-filters">
-            <input type="search" id="custSearch" class="form-control" style="width:260px;" placeholder="Search name, email, phone, DL..." aria-label="Search customers">
-            <select id="custKycFilter" class="form-control" style="width:auto;" aria-label="Filter by KYC status">
-              <option value="">All KYC Status</option>
-              <option value="verified">Verified</option>
-              <option value="pending">Pending</option>
-              <option value="rejected">Rejected</option>
-            </select>
-            <select id="custHubFilter" class="form-control" style="width:auto;" aria-label="Filter by preferred hub">
-              <option value="">All Hubs</option>
-              <option value="Mathura Cantt">Mathura Cantt</option>
-              <option value="Mathura Junction">Mathura Junction</option>
-              <option value="Highway Hub">Highway Hub</option>
-              <option value="Vrindavan Hub">Vrindavan Hub</option>
-            </select>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" id="addCustBtn">+ Add Customer</button>
-        </div>
-
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Customer</th>
-                <th>Phone</th>
-                <th>Driving Licence</th>
-                <th>Preferred Hub</th>
-                <th>Bookings</th>
-                <th>KYC</th>
-                <th>Account</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="custTableBody"></tbody>
-          </table>
-        </div>
-      </main>
-    </div>
-  </div>
-
-  <!-- Customer Profile & KYC Drawer -->
-  <div class="drawer-backdrop" id="custDrawer" hidden>
-    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="custDrawerTitle">
-      <div class="drawer-header">
-        <h4 id="custDrawerTitle">Customer Profile</h4>
-        <button type="button" class="btn btn-ghost btn-sm" id="closeCustDrawerBtn">&times;</button>
+  <main class="container admin-content">
+    <div class="admin-toolbar">
+      <div class="admin-toolbar-filters">
+        <input type="search" id="custSearch" class="form-control" style="width:260px;" placeholder="Search name, email, phone, DL..." aria-label="Search customers">
+        <select id="custKycFilter" class="form-control" style="width:auto;" aria-label="Filter by KYC">
+          <option value="">All KYC Status</option>
+          <option value="verified">Verified</option>
+          <option value="pending">Pending</option>
+          <option value="rejected">Rejected</option>
+        </select>
+        <select id="custHubFilter" class="form-control" style="width:auto;" aria-label="Filter by hub">
+          <option value="">All Hubs</option>
+          <option value="Mathura Cantt">Mathura Cantt</option>
+          <option value="Mathura Junction">Mathura Junction</option>
+          <option value="Highway Hub">Highway Hub</option>
+          <option value="Vrindavan Hub">Vrindavan Hub</option>
+        </select>
       </div>
+      <button type="button" class="btn btn-primary btn-sm" id="addCustBtn">+ Add Customer</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>ID</th><th>Customer</th><th>Phone</th><th>Driving Licence</th><th>Preferred Hub</th><th>Bookings</th><th>KYC</th><th>Account</th><th>Action</th></tr></thead>
+        <tbody id="custTableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="drawer-backdrop" id="custDrawer" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-header"><h4 id="custDrawerTitle">Customer Profile</h4><button type="button" class="btn btn-ghost btn-sm" id="closeCustDrawerBtn">&times;</button></div>
       <div class="drawer-body" id="custDrawerBody"></div>
     </div>
   </div>
 
-  <!-- Add Customer Modal -->
   <div class="modal-backdrop" id="addCustModal" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="addCustTitle">
-      <div class="modal-header">
-        <h4 id="addCustTitle">Register Customer</h4>
-        <button type="button" class="btn btn-ghost btn-sm" id="closeAddCustBtn">&times;</button>
-      </div>
+    <div class="modal-dialog">
+      <div class="modal-header"><h4>Register Customer</h4><button type="button" class="btn btn-ghost btn-sm" id="closeAddCustBtn">&times;</button></div>
       <form id="addCustForm">
         <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
-          <div class="form-group">
-            <label class="form-label" for="acName">Full Name</label>
-            <input type="text" id="acName" class="form-control" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="acEmail">Email</label>
-            <input type="email" id="acEmail" class="form-control" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="acPhone">Phone</label>
-            <input type="tel" id="acPhone" class="form-control" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="acDl">Driving Licence No.</label>
-            <input type="text" id="acDl" class="form-control" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="acHub">Preferred Hub</label>
-            <select id="acHub" class="form-control">
-              <option value="Mathura Cantt">Mathura Cantt</option>
-              <option value="Mathura Junction">Mathura Junction</option>
-              <option value="Highway Hub">Highway Hub</option>
-              <option value="Vrindavan Hub">Vrindavan Hub</option>
-            </select>
-          </div>
+          <div class="form-group"><label class="form-label" for="acName">Full Name</label><input type="text" id="acName" class="form-control" required></div>
+          <div class="form-group"><label class="form-label" for="acEmail">Email</label><input type="email" id="acEmail" class="form-control" required></div>
+          <div class="form-group"><label class="form-label" for="acPhone">Phone</label><input type="tel" id="acPhone" class="form-control" required></div>
+          <div class="form-group"><label class="form-label" for="acDl">Driving Licence No.</label><input type="text" id="acDl" class="form-control" required></div>
+          <div class="form-group"><label class="form-label" for="acHub">Preferred Hub</label><select id="acHub" class="form-control"><option value="Mathura Cantt">Mathura Cantt</option><option value="Mathura Junction">Mathura Junction</option><option value="Highway Hub">Highway Hub</option><option value="Vrindavan Hub">Vrindavan Hub</option></select></div>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" id="cancelAddCustBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Customer</button>
-        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" id="cancelAddCustBtn">Cancel</button><button type="submit" class="btn btn-primary">Save Customer</button></div>
       </form>
     </div>
   </div>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script type="module" src="../js/admin/customers.js"></script>
+  <footer id="siteFooter"></footer>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/seed.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/admin-customers.js"></script>
 </body>
 </html>
-

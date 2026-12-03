@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Bookings — FleetDrive</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/user.css">
@@ -23,24 +20,13 @@
       <a href="../vehicles.html" class="btn btn-primary">+ Book a Vehicle</a>
     </div>
 
-    <!-- Quick Stats -->
     <div class="user-stats-grid">
-      <div class="card card-padded">
-        <div class="text-xs text-muted">UPCOMING &amp; ACTIVE TRIPS</div>
-        <div style="font-size:28px;font-weight:700;margin-top:4px;" id="statUpcoming">0</div>
-      </div>
-      <div class="card card-padded">
-        <div class="text-xs text-muted">TOTAL BOOKINGS</div>
-        <div style="font-size:28px;font-weight:700;margin-top:4px;" id="statTotal">0</div>
-      </div>
-      <div class="card card-padded">
-        <div class="text-xs text-muted">TOTAL SPENT</div>
-        <div style="font-size:28px;font-weight:700;margin-top:4px;" id="statSpent">₹0</div>
-      </div>
+      <div class="card card-padded"><div class="text-xs text-muted">UPCOMING &amp; ACTIVE TRIPS</div><div style="font-size:28px;font-weight:700;margin-top:4px;" id="statUpcoming">0</div></div>
+      <div class="card card-padded"><div class="text-xs text-muted">TOTAL BOOKINGS</div><div style="font-size:28px;font-weight:700;margin-top:4px;" id="statTotal">0</div></div>
+      <div class="card card-padded"><div class="text-xs text-muted">TOTAL SPENT</div><div style="font-size:28px;font-weight:700;margin-top:4px;" id="statSpent">₹0</div></div>
     </div>
 
-    <!-- Tabs -->
-    <div class="tab-bar" id="bookingTabs" role="tablist">
+    <div class="tab-bar" id="bookingTabs">
       <button type="button" class="tab-pill is-active" data-tab="upcoming">Upcoming</button>
       <button type="button" class="tab-pill" data-tab="active">Active (On Trip)</button>
       <button type="button" class="tab-pill" data-tab="completed">Completed</button>
@@ -52,8 +38,11 @@
 
   <footer id="siteFooter"></footer>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script type="module" src="../js/user/dashboard.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/seed.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/user-dashboard.js"></script>
 </body>
 </html>
-

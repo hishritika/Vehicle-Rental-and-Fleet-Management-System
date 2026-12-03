@@ -6,24 +6,28 @@
  * upcoming/active/overdue/today KPIs are always realistic during demos.
  */
 
-import { hashPasswordSync } from './auth.js';
+// Return YYYY-MM-DD relative to today
+function addDays(days) {
+  var d = new Date();
+  d.setDate(d.getDate() + days);
+  var y = d.getFullYear();
+  var m = (d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1);
+  var day = (d.getDate() < 10 ? '0' : '') + d.getDate();
+  return y + '-' + m + '-' + day;
+}
 
-export const SEED_VERSION = '2026.11.30.1';
-
-function relDate(dayOffset, hour = 10, minute = 0) {
-  const d = new Date();
-  d.setDate(d.getDate() + dayOffset);
-  d.setHours(hour, minute, 0, 0);
-  return d.toISOString();
+function relDate(dayOffset) {
+  return addDays(dayOffset);
 }
 
 function relDateOnly(dayOffset) {
-  return relDate(dayOffset, 12, 0).slice(0, 10);
+  return addDays(dayOffset);
 }
 
-export function buildSeedData() {
-  const adminHash = hashPasswordSync('Admin@123');
-  const userHash = hashPasswordSync('User@123');
+// Build initial demo data for all collections (demo only - plain text passwords)
+function buildSeedData() {
+  var adminHash = 'Admin@123';
+  var userHash = 'User@123';
 
   // =========================================================================
   // 1. USERS (1 Admin + 10 Customers migrated from customers/bookings pages)
@@ -1904,7 +1908,7 @@ export function buildSeedData() {
   for (let monthsAgo = 5; monthsAgo >= 0; monthsAgo--) {
     for (let slot = 0; slot < 6; slot++) {
       const tpl = historicalTemplates[slot];
-      const veh = vehicles.find((v) => v.id === tpl.vehicleId);
+      const veh = vehicles.find(function (v) { return v.id === tpl.vehicleId; });
       const dayOffset = -(monthsAgo * 28 + slot * 4 + 12);
       const bkId = `BK-${String(histCounter).padStart(3, '0')}`;
       const payId = `PAY-${String(payCounter).padStart(3, '0')}`;
@@ -2012,16 +2016,18 @@ export function buildSeedData() {
     },
   ];
 
-  const markSeed = (arr) => arr.map((item) => ({ ...item, isSeed: true }));
-
   return {
-    vehicles: markSeed(vehicles),
-    users: markSeed(users),
-    bookings: markSeed(bookings),
-    rentals: markSeed(rentals),
-    maintenance: markSeed(maintenance),
-    payments: markSeed(payments),
-    activity: markSeed(activity),
+    vehicles: vehicles,
+    users: users,
+    bookings: bookings,
+    rentals: rentals,
+    maintenance: maintenance,
+    payments: payments,
+    activity: activity
   };
 }
+
+var FleetSeed = {
+  buildSeedData: buildSeedData
+};
 

@@ -4,132 +4,66 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Payments — FleetDrive Admin</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/user.css">
   <link rel="stylesheet" href="../css/admin.css">
 </head>
 <body>
-  <div class="admin-shell">
-    <aside class="admin-sidebar" id="adminSidebar"></aside>
-    <div class="admin-sidebar-backdrop" id="adminSidebarBackdrop"></div>
+  <header id="siteHeader"></header>
+  <div id="adminSubnav"></div>
 
-    <div class="admin-main">
-      <header class="admin-topbar" id="adminTopbar"></header>
+  <main class="container admin-content">
+    <section class="kpi-grid">
+      <div class="kpi-card"><span class="kpi-label">Total Collected</span><span class="kpi-value kpi-value-green" id="payCollected">₹0</span></div>
+      <div class="kpi-card"><span class="kpi-label">Pending Payments</span><span class="kpi-value kpi-value-amber" id="payPending">₹0</span></div>
+      <div class="kpi-card"><span class="kpi-label">Refunded</span><span class="kpi-value" id="payRefunded">₹0</span></div>
+      <div class="kpi-card"><span class="kpi-label">Digital Ratio</span><span class="kpi-value" id="payDigitalRatio">0%</span></div>
+    </section>
 
-      <main class="admin-content">
-        <section class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
-          <div class="kpi-card">
-            <span class="kpi-label">Total Collected</span>
-            <span class="kpi-value" id="payCollected" style="color:var(--color-available);">₹0</span>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-label">Pending Payments</span>
-            <span class="kpi-value" id="payPending" style="color:var(--color-pending);">₹0</span>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-label">Refunded</span>
-            <span class="kpi-value" id="payRefunded">₹0</span>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-label">Digital Ratio</span>
-            <span class="kpi-value" id="payDigitalRatio">0%</span>
-          </div>
-        </section>
-
-        <div class="admin-toolbar">
-          <div class="admin-toolbar-filters">
-            <input type="search" id="paySearch" class="form-control" style="width:210px;" placeholder="Search TXN, booking, customer..." aria-label="Search payments">
-            <select id="payMethodFilter" class="form-control" style="width:auto;" aria-label="Filter by payment method">
-              <option value="">All Methods</option>
-              <option value="UPI">UPI</option>
-              <option value="Card">Card</option>
-              <option value="Net banking">Net banking</option>
-              <option value="Cash">Cash</option>
-            </select>
-            <select id="payStatusFilter" class="form-control" style="width:auto;" aria-label="Filter by payment status">
-              <option value="">All Statuses</option>
-              <option value="paid">Paid</option>
-              <option value="pending">Pending</option>
-              <option value="refunded">Refunded</option>
-            </select>
-            <input type="date" id="payFromDate" class="form-control" style="width:auto;" aria-label="From date">
-            <input type="date" id="payToDate" class="form-control" style="width:auto;" aria-label="To date">
-          </div>
-          <div style="display:flex;gap:8px;">
-            <button type="button" class="btn btn-secondary btn-sm" id="exportPayCsvBtn">Export CSV</button>
-            <button type="button" class="btn btn-primary btn-sm" id="recordPayBtn">+ Record Payment</button>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Transaction</th>
-                <th>Booking</th>
-                <th>Customer</th>
-                <th>Method</th>
-                <th>Reference</th>
-                <th>Date</th>
-                <th>Amount</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="payTableBody"></tbody>
-            <tfoot id="payTableFoot"></tfoot>
-          </table>
-        </div>
-      </main>
-    </div>
-  </div>
-
-  <!-- Record Payment Modal -->
-  <div class="modal-backdrop" id="payModal" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
-      <div class="modal-header">
-        <h4 id="payModalTitle">Record Payment Receipt</h4>
-        <button type="button" class="btn btn-ghost btn-sm" id="closePayBtn">&times;</button>
+    <div class="admin-toolbar">
+      <div class="admin-toolbar-filters">
+        <input type="search" id="paySearch" class="form-control" style="width:210px;" placeholder="Search TXN, booking, customer..." aria-label="Search payments">
+        <select id="payMethodFilter" class="form-control" style="width:auto;" aria-label="Filter by method"><option value="">All Methods</option><option value="UPI">UPI</option><option value="Card">Card</option><option value="Net banking">Net banking</option><option value="Cash">Cash</option></select>
+        <select id="payStatusFilter" class="form-control" style="width:auto;" aria-label="Filter by status"><option value="">All Statuses</option><option value="paid">Paid</option><option value="pending">Pending</option><option value="refunded">Refunded</option></select>
       </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-primary btn-sm" id="recordPayBtn">+ Record Payment</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Transaction</th><th>Booking</th><th>Customer</th><th>Method</th><th>Reference</th><th>Date</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="payTableBody"></tbody>
+        <tfoot id="payTableFoot"></tfoot>
+      </table>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="payModal" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header"><h4>Record Payment Receipt</h4><button type="button" class="btn btn-ghost btn-sm" id="closePayBtn">&times;</button></div>
       <form id="payForm">
         <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
-          <div class="form-group">
-            <label class="form-label" for="pmBooking">Booking</label>
-            <select id="pmBooking" class="form-control" required></select>
-          </div>
+          <div class="form-group"><label class="form-label" for="pmBooking">Booking</label><select id="pmBooking" class="form-control" required></select></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div class="form-group">
-              <label class="form-label" for="pmMethod">Method</label>
-              <select id="pmMethod" class="form-control">
-                <option value="UPI">UPI</option>
-                <option value="Card">Card</option>
-                <option value="Net banking">Net banking</option>
-                <option value="Cash">Cash</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="pmAmount">Amount (₹)</label>
-              <input type="number" id="pmAmount" class="form-control" min="1" required>
-            </div>
+            <div class="form-group"><label class="form-label" for="pmMethod">Method</label><select id="pmMethod" class="form-control"><option value="UPI">UPI</option><option value="Card">Card</option><option value="Net banking">Net banking</option><option value="Cash">Cash</option></select></div>
+            <div class="form-group"><label class="form-label" for="pmAmount">Amount (₹)</label><input type="number" id="pmAmount" class="form-control" min="1" required></div>
           </div>
-          <div class="form-group">
-            <label class="form-label" for="pmRef">Reference / UTR</label>
-            <input type="text" id="pmRef" class="form-control" required placeholder="e.g. UPI-2026113001">
-          </div>
+          <div class="form-group"><label class="form-label" for="pmRef">Reference / UTR</label><input type="text" id="pmRef" class="form-control" required placeholder="e.g. UPI-20261203"></div>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" id="cancelPayBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Receipt</button>
-        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" id="cancelPayBtn">Cancel</button><button type="submit" class="btn btn-primary">Save Receipt</button></div>
       </form>
     </div>
   </div>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script type="module" src="../js/admin/payments.js"></script>
+  <footer id="siteFooter"></footer>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/seed.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/admin-payments.js"></script>
 </body>
 </html>
-

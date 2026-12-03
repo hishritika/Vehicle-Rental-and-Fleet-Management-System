@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FleetDrive — Self-Drive Cars &amp; Bikes in Mathura</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/user.css">
@@ -18,10 +15,7 @@
     <!-- Hero + Booking Search Widget -->
     <section class="hero">
       <div class="container">
-        <div class="hero-eyebrow">
-          <i data-lucide="map-pin" style="width:14px;height:14px;"></i>
-          <span>4 Hubs Across Mathura &amp; Vrindavan</span>
-        </div>
+        <div class="hero-eyebrow">4 Hubs Across Mathura &amp; Vrindavan</div>
         <h1 class="hero-title">Self-drive cars &amp; bikes in Mathura, on your terms</h1>
         <p class="hero-subtitle">
           Choose from 45 well-maintained SUVs, sedans, hatchbacks, and two-wheelers. Instant booking, transparent daily rates, zero hidden fees.
@@ -38,17 +32,14 @@
               <option value="Vrindavan Hub">Vrindavan Hub</option>
             </select>
           </div>
-
           <div class="form-group">
-            <label class="form-label" for="heroPickup">Pickup Date &amp; Time</label>
-            <input type="datetime-local" id="heroPickup" name="pickup" class="form-control" required>
+            <label class="form-label" for="heroPickup">Pickup Date</label>
+            <input type="date" id="heroPickup" name="pickup" class="form-control" required>
           </div>
-
           <div class="form-group">
-            <label class="form-label" for="heroReturn">Return Date &amp; Time</label>
-            <input type="datetime-local" id="heroReturn" name="return" class="form-control" required>
+            <label class="form-label" for="heroReturn">Return Date</label>
+            <input type="date" id="heroReturn" name="return" class="form-control" required>
           </div>
-
           <div class="form-group">
             <label class="form-label" for="heroCategory">Vehicle Type</label>
             <select id="heroCategory" name="category" class="form-control">
@@ -59,11 +50,7 @@
               <option value="two-wheeler">Two-Wheeler</option>
             </select>
           </div>
-
-          <button type="submit" class="btn btn-primary btn-lg search-widget-submit">
-            <i data-lucide="search" style="width:18px;height:18px;"></i>
-            Search vehicles
-          </button>
+          <button type="submit" class="btn btn-primary btn-lg search-widget-submit">Search vehicles</button>
         </form>
       </div>
     </section>
@@ -76,22 +63,31 @@
             <h2>Browse by category</h2>
             <p>Live fleet counts and starting daily rates across Mathura</p>
           </div>
-          <a href="vehicles.html" class="btn btn-secondary btn-sm">View all vehicles &rarr;</a>
+          <a href="vehicles.html" class="btn btn-secondary btn-sm">View all 45 vehicles &rarr;</a>
         </div>
         <div class="category-grid" id="categoryGrid"></div>
       </div>
     </section>
 
-    <!-- Featured Vehicles -->
+    <!-- Featured Vehicles with Working Category Tabs -->
     <section class="section section-alt">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>Featured vehicles</h2>
-            <p id="featuredSubtitle">Top picks ready for immediate pickup</p>
+            <h2>Featured Fleet</h2>
+            <p id="featuredSubtitle">Loading live fleet availability...</p>
           </div>
           <a href="vehicles.html" class="btn btn-primary btn-sm">Explore full fleet</a>
         </div>
+
+        <div class="tab-bar" id="featuredTabs" role="tablist">
+          <button type="button" class="tab-pill is-active" data-cat="all">All</button>
+          <button type="button" class="tab-pill" data-cat="suv">SUVs</button>
+          <button type="button" class="tab-pill" data-cat="sedan">Sedans</button>
+          <button type="button" class="tab-pill" data-cat="hatchback">Hatchbacks</button>
+          <button type="button" class="tab-pill" data-cat="two-wheeler">Two-Wheelers</button>
+        </div>
+
         <div class="vehicles-grid" id="featuredGrid"></div>
       </div>
     </section>
@@ -109,102 +105,40 @@
           <div class="step-card">
             <div class="step-num">1</div>
             <h4>Choose your vehicle</h4>
-            <p class="text-sm text-muted" style="margin-top:8px;">
-              Filter by hub, dates, seats, fuel, or budget. Compare transparent daily rates with 18% GST shown upfront.
-            </p>
+            <p class="text-sm text-muted" style="margin-top:8px;">Filter by hub, dates, seats, fuel, or budget. Transparent daily rates with 18% GST shown upfront.</p>
           </div>
           <div class="step-card">
             <div class="step-num">2</div>
             <h4>Book &amp; verify licence</h4>
-            <p class="text-sm text-muted" style="margin-top:8px;">
-              Enter your valid Indian Driving Licence details, pick optional extras like zero-depreciation cover, and confirm.
-            </p>
+            <p class="text-sm text-muted" style="margin-top:8px;">Enter your valid Driving Licence details, pick optional extras, and confirm your booking.</p>
           </div>
           <div class="step-card">
             <div class="step-num">3</div>
             <h4>Pick up &amp; drive</h4>
-            <p class="text-sm text-muted" style="margin-top:8px;">
-              Collect your keys at your chosen Mathura hub after a quick odometer &amp; fuel check. Return hassle-free.
-            </p>
+            <p class="text-sm text-muted" style="margin-top:8px;">Collect your keys at your chosen Mathura hub after a quick odometer &amp; fuel check.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- USP Strip -->
+    <!-- Promo Banner -->
     <section class="section section-alt">
-      <div class="container">
-        <div class="usp-grid">
-          <div class="usp-card">
-            <i data-lucide="shield-check" style="width:24px;height:24px;color:var(--color-accent);margin-bottom:10px;"></i>
-            <h4>Zero hidden charges</h4>
-            <p class="text-sm text-muted" style="margin-top:4px;">Clear base fare, extras, GST &amp; refundable deposit breakdown.</p>
-          </div>
-          <div class="usp-card">
-            <i data-lucide="phone-call" style="width:24px;height:24px;color:var(--color-accent);margin-bottom:10px;"></i>
-            <h4>24&times;7 roadside assistance</h4>
-            <p class="text-sm text-muted" style="margin-top:4px;">Dedicated Mathura &amp; NH-19 support team on standby.</p>
-          </div>
-          <div class="usp-card">
-            <i data-lucide="map-pin" style="width:24px;height:24px;color:var(--color-accent);margin-bottom:10px;"></i>
-            <h4>4 convenient hubs</h4>
-            <p class="text-sm text-muted" style="margin-top:4px;">Cantt, Railway Junction, Highway Hub &amp; Vrindavan Gate.</p>
-          </div>
-          <div class="usp-card">
-            <i data-lucide="rotate-ccw" style="width:24px;height:24px;color:var(--color-accent);margin-bottom:10px;"></i>
-            <h4>Free cancellation (24 h)</h4>
-            <p class="text-sm text-muted" style="margin-top:4px;">Cancel free up to 24 hours before your scheduled pickup.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Offers Banner -->
-    <section class="section">
       <div class="container">
         <div class="promo-banner">
           <div>
             <span class="badge badge-pending" style="margin-bottom:10px;">LIMITED OFFER</span>
             <h3>Save 10% on your first self-drive trip</h3>
-            <p class="text-sm" style="color:#CBD5E1;margin-top:6px;">
-              Apply coupon code at checkout on any car or two-wheeler booking.
-            </p>
+            <p class="text-sm" style="color:#CBD5E1;margin-top:6px;">Apply coupon code at checkout on any car or two-wheeler booking.</p>
           </div>
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <span class="promo-code-pill" id="copyPromoBtn" title="Apply at checkout">WELCOME10</span>
+            <span class="promo-code-pill">WELCOME10</span>
             <a href="vehicles.html" class="btn btn-primary">Book with WELCOME10</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Sample Testimonials -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>Customer stories</h2>
-            <p>Sample demo reviews from travellers across Mathura &amp; Vrindavan</p>
-          </div>
-        </div>
-        <div class="testimonials-grid">
-          <div class="card card-padded">
-            <p class="text-sm">"Picked up a Hyundai Creta at Mathura Cantt for a family weekend. Spotless cabin and zero paperwork delay."</p>
-            <div class="text-xs text-muted" style="margin-top:14px;font-weight:600;">Rahul S. &bull; Sample Review</div>
-          </div>
-          <div class="card card-padded">
-            <p class="text-sm">"Booked an Activa 6G near Mathura Junction for a day around Vrindavan. Helmet included and deposit refunded on return."</p>
-            <div class="text-xs text-muted" style="margin-top:14px;font-weight:600;">Priya V. &bull; Sample Review</div>
-          </div>
-          <div class="card card-padded">
-            <p class="text-sm">"Transparent pricing with GST and security deposit clearly separated. Tracking my booking status online was super easy."</p>
-            <div class="text-xs text-muted" style="margin-top:14px;font-weight:600;">Vikram S. &bull; Sample Review</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ Accordion -->
+    <!-- FAQ -->
     <section class="section" id="faq">
       <div class="container">
         <div class="section-header">
@@ -217,38 +151,23 @@
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="true">
               <span>What documents do I need to rent a vehicle?</span>
-              <i data-lucide="chevron-down" style="width:18px;height:18px;"></i>
+              <span>&#9662;</span>
             </button>
-            <div class="faq-panel">
-              You need a valid, unexpired Indian Driving Licence (LMV for cars, MCWG/MCWOG for two-wheelers) and a government-issued photo ID (Aadhaar / Passport) at pickup.
-            </div>
+            <div class="faq-panel">You need a valid, unexpired Indian Driving Licence and a government-issued photo ID at pickup.</div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
               <span>How much is the refundable security deposit?</span>
-              <i data-lucide="chevron-down" style="width:18px;height:18px;"></i>
+              <span>&#9662;</span>
             </button>
-            <div class="faq-panel" hidden>
-              The refundable security deposit is ₹2,000 for two-wheelers and ₹5,000 for all cars. It is refunded upon vehicle check-in after inspecting fuel level and condition.
-            </div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>What is the fuel policy?</span>
-              <i data-lucide="chevron-down" style="width:18px;height:18px;"></i>
-            </button>
-            <div class="faq-panel" hidden>
-              Vehicles are handed over with a recorded fuel level (typically 75%–100%). Please return the vehicle with the same fuel level to avoid refueling deductions.
-            </div>
+            <div class="faq-panel" hidden>₹2,000 for two-wheelers and ₹5,000 for cars, refunded upon vehicle check-in.</div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
               <span>What is the cancellation policy?</span>
-              <i data-lucide="chevron-down" style="width:18px;height:18px;"></i>
+              <span>&#9662;</span>
             </button>
-            <div class="faq-panel" hidden>
-              Cancellations made more than 24 hours before pickup are 100% free. Cancellations within 24 hours of pickup carry a nominal ₹500 cancellation fee.
-            </div>
+            <div class="faq-panel" hidden>Free cancellation up to 24 hours before pickup; ₹500 fee within 24 hours.</div>
           </div>
         </div>
       </div>
@@ -257,7 +176,11 @@
 
   <footer id="siteFooter"></footer>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script type="module" src="js/user/home.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

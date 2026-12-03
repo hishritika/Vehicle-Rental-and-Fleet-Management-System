@@ -1,290 +1,242 @@
-/**
- * FleetDrive — LocalStorage Database Wrapper (js/db.js)
- *
- * All application data is stored in localStorage under `fd_*` keys.
- * Wrapping persistence in this module allows swapping to a real backend
- * (e.g. REST API or Firebase) later without changing page logic.
- */
+// Simple localStorage database helpers for FleetDrive
 
-import { buildSeedData, SEED_VERSION } from './seed.js';
+var DB_PREFIX = 'fd_';
+var DB_COLLECTIONS = ['vehicles', 'users', 'bookings', 'rentals', 'maintenance', 'payments', 'activity'];
 
-const PREFIX = 'fd_';
-const COLLECTIONS = ['vehicles', 'users', 'bookings', 'rentals', 'maintenance', 'payments', 'activity'];
-const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
-
-let storageErrorHandler = null;
-
-/**
- * Register a callback (such as showToast) to display friendly storage errors.
- */
-export function onStorageError(handler) {
-  storageErrorHandler = handler;
-}
-
-function notifyStorageError(err) {
-  const isQuota =
-    err &&
-    (err.name === 'QuotaExceededError' ||
-      err.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
-      err.code === 22 ||
-      err.code === 1014);
-
-  const msg = isQuota
-    ? 'Browser storage limit reached. Please use smaller images or reset demo data in Admin > Reports.'
-    : 'Unable to save data to browser storage.';
-
-  if (typeof storageErrorHandler === 'function') {
-    storageErrorHandler(msg, 'error');
-  } else if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('fd:storage-error', { detail: { message: msg } }));
-  }
-  console.error('Storage error:', err);
-}
-
-/**
- * Ensure initial demo data is seeded once if the database is empty,
- * refreshes only seed-marked records if SEED_VERSION changes or seed is >3 days old,
- * and NEVER deletes user-created records.
- */
-export function ensureSeeded() {
-  const existing = localStorage.getItem(PREFIX + 'vehicles');
-  const storedVersion = localStorage.getItem(PREFIX + 'seed_version');
-  if (!existing) {
-    seedDatabase();
-    return;
-  }
-
-  if (storedVersion !== SEED_VERSION) {
-    mergeSeedCollections(COLLECTIONS);
-    return;
-  }
-
-  const seededAt = localStorage.getItem(PREFIX + 'seeded_at');
-  if (seededAt) {
-    const ageMs = Date.now() - new Date(seededAt).getTime();
-    if (!Number.isNaN(ageMs) && ageMs > THREE_DAYS_MS) {
-      mergeSeedCollections(['bookings', 'rentals', 'payments', 'activity']);
-    }
-  }
-}
-
-/**
- * Replace only records marked with isSeed: true in the specified collections,
- * preserving all customer/admin records created through the UI.
- */
-function mergeSeedCollections(targetCollections) {
-  const fresh = buildSeedData();
-  for (const col of targetCollections) {
-    try {
-      const raw = localStorage.getItem(PREFIX + col);
-      const current = raw ? JSON.parse(raw) : [];
-      const custom = Array.isArray(current) ? current.filter((item) => !item.isSeed) : [];
-      saveAll(col, [...(fresh[col] || []), ...custom]);
-    } catch {
-      saveAll(col, fresh[col] || []);
-    }
-  }
-  localStorage.setItem(PREFIX + 'seed_version', SEED_VERSION);
-  localStorage.setItem(PREFIX + 'seeded_at', new Date().toISOString());
-}
-
-/**
- * Populate all collections from seed.js.
- */
-export function seedDatabase() {
-  const data = buildSeedData();
-  for (const col of COLLECTIONS) {
-    saveAll(col, data[col] || []);
-  }
-  localStorage.setItem(PREFIX + 'seed_version', SEED_VERSION);
-  localStorage.setItem(PREFIX + 'seeded_at', new Date().toISOString());
-}
-
-/**
- * Clear all FleetDrive data and re-seed fresh demo records.
- */
-export function resetAllData() {
-  for (const col of COLLECTIONS) {
-    localStorage.removeItem(PREFIX + col);
-  }
-  localStorage.removeItem(PREFIX + 'seed_version');
-  localStorage.removeItem(PREFIX + 'seeded_at');
-  seedDatabase();
-}
-
-export function getAll(collection) {
-  ensureSeeded();
+// Read a JSON array or object from localStorage
+function getData(key) {
   try {
-    const raw = localStorage.getItem(PREFIX + collection);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (err) {
-    console.error(`Failed to parse collection "${collection}":`, err);
+    var raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
     return [];
   }
 }
 
-export function saveAll(collection, items) {
-  try {
-    localStorage.setItem(PREFIX + collection, JSON.stringify(items));
-    return true;
-  } catch (err) {
-    notifyStorageError(err);
-    return false;
+// Save a value to localStorage as JSON
+function saveData(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+  return true;
+}
+
+// Seed localStorage only when vehicles collection is empty
+function ensureSeeded() {
+  if (!localStorage.getItem(DB_PREFIX + 'vehicles')) {
+    seedDatabase();
   }
 }
 
-export function getById(collection, id) {
-  const items = getAll(collection);
-  return items.find((item) => item.id === id) || null;
+// Populate all collections from seed.js
+function seedDatabase() {
+  var data = buildSeedData();
+  for (var i = 0; i < DB_COLLECTIONS.length; i++) {
+    var col = DB_COLLECTIONS[i];
+    saveData(DB_PREFIX + col, data[col] || []);
+  }
 }
 
-export function insert(collection, item) {
-  const items = getAll(collection);
+// Clear all collections and re-seed fresh demo data
+function resetAllData() {
+  for (var i = 0; i < DB_COLLECTIONS.length; i++) {
+    localStorage.removeItem(DB_PREFIX + DB_COLLECTIONS[i]);
+  }
+  seedDatabase();
+}
+
+// Get all records in a collection
+function getAll(collection) {
+  ensureSeeded();
+  var list = getData(DB_PREFIX + collection);
+  return Array.isArray(list) ? list : [];
+}
+
+// Save all records in a collection
+function saveAll(collection, items) {
+  return saveData(DB_PREFIX + collection, items);
+}
+
+// Find one record by ID
+function getById(collection, id) {
+  var items = getAll(collection);
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].id === id) return items[i];
+  }
+  return null;
+}
+
+// Add a new record to a collection
+function insert(collection, item) {
+  var items = getAll(collection);
   items.push(item);
-  if (!saveAll(collection, items)) return null;
+  saveAll(collection, items);
   return item;
 }
 
-export function update(collection, id, patch) {
-  const items = getAll(collection);
-  const idx = items.findIndex((item) => item.id === id);
-  if (idx === -1) return null;
-  items[idx] = { ...items[idx], ...patch };
-  if (!saveAll(collection, items)) return null;
-  return items[idx];
-}
-
-export function remove(collection, id) {
-  const items = getAll(collection);
-  const filtered = items.filter((item) => item.id !== id);
-  if (filtered.length === items.length) return false;
-  return saveAll(collection, filtered);
-}
-
-/**
- * Generate a sequential ID like BK-111, RN-209, MT-309, PAY-409, VH-046, CUST-111.
- */
-export function nextId(collection, prefix, padLength = 3) {
-  const items = getAll(collection);
-  let maxNum = 0;
-  for (const item of items) {
-    if (typeof item.id === 'string' && item.id.startsWith(prefix)) {
-      const num = parseInt(item.id.slice(prefix.length), 10);
-      if (!Number.isNaN(num) && num > maxNum) maxNum = num;
+// Update fields on an existing record by ID
+function update(collection, id, patch) {
+  var items = getAll(collection);
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].id === id) {
+      for (var key in patch) {
+        items[i][key] = patch[key];
+      }
+      saveAll(collection, items);
+      return items[i];
     }
   }
-  return `${prefix}${String(maxNum + 1).padStart(padLength, '0')}`;
+  return null;
 }
 
-/**
- * Append a human-readable entry to the activity feed (keeps latest 40 entries).
- */
-export function logActivity(message, actor = 'System', category = 'info') {
-  const list = getAll('activity');
+// Remove a record by ID
+function remove(collection, id) {
+  var items = getAll(collection);
+  var filtered = [];
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].id !== id) filtered.push(items[i]);
+  }
+  if (filtered.length === items.length) return false;
+  saveAll(collection, filtered);
+  return true;
+}
+
+// Generate next sequential ID like BK-117
+function nextId(collection, prefix, padLength) {
+  if (padLength === undefined) padLength = 3;
+  var items = getAll(collection);
+  var maxNum = 0;
+  for (var i = 0; i < items.length; i++) {
+    var id = items[i].id;
+    if (typeof id === 'string' && id.indexOf(prefix) === 0) {
+      var num = parseInt(id.slice(prefix.length), 10);
+      if (!isNaN(num) && num > maxNum) maxNum = num;
+    }
+  }
+  var nextStr = String(maxNum + 1);
+  while (nextStr.length < padLength) nextStr = '0' + nextStr;
+  return prefix + nextStr;
+}
+
+// Add an entry to the activity feed
+function logActivity(message, actor, category) {
+  var list = getAll('activity');
   list.unshift({
-    id: `ACT-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-    message,
-    actor,
-    category,
-    timestamp: new Date().toISOString(),
+    id: 'ACT-' + Date.now(),
+    message: message,
+    actor: actor || 'System',
+    category: category || 'info',
+    timestamp: todayDateStr()
   });
   saveAll('activity', list.slice(0, 40));
 }
 
-/* ==========================================================================
-   Shared Business Rules (Availability & Pricing)
-   ========================================================================== */
+// Return today's date as YYYY-MM-DD
+function todayDateStr() {
+  var d = new Date();
+  var y = d.getFullYear();
+  var m = (d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1);
+  var day = (d.getDate() < 10 ? '0' : '') + d.getDate();
+  return y + '-' + m + '-' + day;
+}
 
-const ACTIVE_BOOKING_STATUSES = new Set(['pending', 'confirmed', 'on-trip']);
+// Calculate full days between two YYYY-MM-DD dates (minimum 1 day)
+function daysBetween(date1, date2) {
+  var d1 = new Date(String(date1).slice(0, 10) + 'T00:00:00');
+  var d2 = new Date(String(date2).slice(0, 10) + 'T00:00:00');
+  var diff = Math.round((d2.getTime() - d1.getTime()) / 86400000);
+  if (isNaN(diff) || diff < 1) return 1;
+  return diff;
+}
 
-/**
- * Check if a vehicle is available for the given [pickupISO, returnISO] window.
- * Returns { available: boolean, reason?: string }.
- */
-export function checkVehicleAvailability(vehicleId, pickupISO, returnISO, excludeBookingId = null) {
-  const vehicle = getById('vehicles', vehicleId);
+// Check if a vehicle is available for the given date range
+function checkVehicleAvailability(vehicleId, pickupDate, returnDate, excludeBookingId) {
+  var vehicle = getById('vehicles', vehicleId);
   if (!vehicle) return { available: false, reason: 'Vehicle not found.' };
+  if (vehicle.status === 'maintenance') return { available: false, reason: 'Vehicle is currently under maintenance.' };
+  if (vehicle.status === 'inactive') return { available: false, reason: 'Vehicle is currently inactive.' };
 
-  if (vehicle.status === 'maintenance') {
-    return { available: false, reason: 'Vehicle is currently under maintenance.' };
+  var pStr = String(pickupDate || '').slice(0, 10);
+  var rStr = String(returnDate || '').slice(0, 10);
+  var todayStr = todayDateStr();
+
+  if (!pStr || !rStr) return { available: false, reason: 'Please select pickup and return dates.' };
+  if (pStr < todayStr) return { available: false, reason: 'Pickup date cannot be in the past.' };
+  if (rStr <= pStr) return { available: false, reason: 'Return date must be after pickup date.' };
+
+  var bookings = getAll('bookings');
+  for (var i = 0; i < bookings.length; i++) {
+    var b = bookings[i];
+    if (b.vehicleId !== vehicleId) continue;
+    if (excludeBookingId && b.id === excludeBookingId) continue;
+    if (b.status !== 'pending' && b.status !== 'confirmed' && b.status !== 'on-trip') continue;
+    var bStart = String(b.pickupDateTime || '').slice(0, 10);
+    var bEnd = String(b.returnDateTime || '').slice(0, 10);
+    if (pStr < bEnd && rStr > bStart) {
+      return { available: false, reason: 'Not available for these dates (overlaps an existing booking).' };
+    }
   }
-  if (vehicle.status === 'inactive') {
-    return { available: false, reason: 'Vehicle is currently inactive.' };
-  }
-
-  const start = new Date(pickupISO).getTime();
-  const end = new Date(returnISO).getTime();
-  if (Number.isNaN(start) || Number.isNaN(end) || end <= start) {
-    return { available: false, reason: 'Return date & time must be after pickup.' };
-  }
-
-  const bookings = getAll('bookings');
-  const conflict = bookings.find((b) => {
-    if (b.vehicleId !== vehicleId) return false;
-    if (excludeBookingId && b.id === excludeBookingId) return false;
-    if (!ACTIVE_BOOKING_STATUSES.has(b.status)) return false;
-    const bStart = new Date(b.pickupDateTime).getTime();
-    const bEnd = new Date(b.returnDateTime).getTime();
-    return start < bEnd && end > bStart;
-  });
-
-  if (conflict) {
-    return {
-      available: false,
-      reason: 'Not available for these dates (overlaps an existing booking).',
-    };
-  }
-
   return { available: true };
 }
 
-/**
- * Calculate rental duration in billable days (minimum 1 day).
- */
-export function calculateRentalDays(pickupISO, returnISO) {
-  const ms = new Date(returnISO).getTime() - new Date(pickupISO).getTime();
-  if (Number.isNaN(ms) || ms <= 0) return 1;
-  return Math.max(1, Math.ceil(ms / (1000 * 60 * 60 * 24)));
+// Wrapper for daysBetween
+function calculateRentalDays(pickupDate, returnDate) {
+  return daysBetween(pickupDate, returnDate);
 }
 
-export const EXTRAS_CATALOG = {
+var EXTRAS_CATALOG = {
   driver: { id: 'driver', label: 'Chauffeur / Driver', ratePerDay: 600 },
   zeroDep: { id: 'zeroDep', label: 'Zero-Depreciation Cover', ratePerDay: 300 },
   childSeat: { id: 'childSeat', label: 'Child Safety Seat', ratePerDay: 150 },
-  helmet: { id: 'helmet', label: 'ISI Certified Helmet (Bikes)', ratePerDay: 0 },
+  helmet: { id: 'helmet', label: 'ISI Certified Helmet (Bikes)', ratePerDay: 0 }
 };
 
-/**
- * Compute full booking price breakdown.
- */
-export function computeBookingPricing(vehicle, days, extraIds = [], couponCode = '') {
-  const safeDays = Math.max(1, Number(days) || 1);
-  const baseAmount = safeDays * (Number(vehicle.pricePerDay) || 0);
-
-  let extrasAmount = 0;
-  for (const id of extraIds) {
-    const extra = EXTRAS_CATALOG[id];
+// Compute rental price, extras, promo discount, 18% GST and deposit
+function computeBookingPricing(vehicle, days, extraIds, couponCode) {
+  var safeDays = Math.max(1, Number(days) || 1);
+  var baseAmount = safeDays * (Number(vehicle.pricePerDay) || 0);
+  var extrasAmount = 0;
+  var list = extraIds || [];
+  for (var i = 0; i < list.length; i++) {
+    var extra = EXTRAS_CATALOG[list[i]];
     if (extra) extrasAmount += extra.ratePerDay * safeDays;
   }
 
-  const normalizedCoupon = (couponCode || '').trim().toUpperCase();
-  const discount = normalizedCoupon === 'WELCOME10' ? Math.round((baseAmount + extrasAmount) * 0.1) : 0;
-
-  const taxable = Math.max(0, baseAmount + extrasAmount - discount);
-  const gst = Math.round(taxable * 0.18);
-  const securityDeposit = vehicle.category === 'two-wheeler' ? 2000 : 5000;
-  const total = taxable + gst;
+  var normalizedCoupon = (couponCode || '').trim().toUpperCase();
+  var discount = normalizedCoupon === 'WELCOME10' ? Math.round((baseAmount + extrasAmount) * 0.1) : 0;
+  var taxable = Math.max(0, baseAmount + extrasAmount - discount);
+  var gst = Math.round(taxable * 0.18);
+  var securityDeposit = vehicle.category === 'two-wheeler' ? 2000 : 5000;
+  var total = taxable + gst;
 
   return {
     days: safeDays,
-    baseAmount,
-    extrasAmount,
-    discount,
+    baseAmount: baseAmount,
+    extrasAmount: extrasAmount,
+    discount: discount,
     couponApplied: discount > 0 ? 'WELCOME10' : '',
-    gst,
-    securityDeposit,
-    total,
+    gst: gst,
+    securityDeposit: securityDeposit,
+    total: total
   };
 }
 
+var FleetDB = {
+  getData: getData,
+  saveData: saveData,
+  ensureSeeded: ensureSeeded,
+  seedDatabase: seedDatabase,
+  resetAllData: resetAllData,
+  getAll: getAll,
+  saveAll: saveAll,
+  getById: getById,
+  insert: insert,
+  update: update,
+  remove: remove,
+  nextId: nextId,
+  logActivity: logActivity,
+  todayDateStr: todayDateStr,
+  daysBetween: daysBetween,
+  checkVehicleAvailability: checkVehicleAvailability,
+  calculateRentalDays: calculateRentalDays,
+  EXTRAS_CATALOG: EXTRAS_CATALOG,
+  computeBookingPricing: computeBookingPricing
+};

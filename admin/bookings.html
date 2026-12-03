@@ -4,104 +4,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bookings — FleetDrive Admin</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/user.css">
   <link rel="stylesheet" href="../css/admin.css">
 </head>
 <body>
-  <div class="admin-shell">
-    <aside class="admin-sidebar" id="adminSidebar"></aside>
-    <div class="admin-sidebar-backdrop" id="adminSidebarBackdrop"></div>
+  <header id="siteHeader"></header>
+  <div id="adminSubnav"></div>
 
-    <div class="admin-main">
-      <header class="admin-topbar" id="adminTopbar"></header>
-
-      <main class="admin-content">
-        <div class="admin-toolbar">
-          <div class="admin-toolbar-filters">
-            <input type="search" id="bkSearch" class="form-control" style="width:240px;" placeholder="Search ID, customer, vehicle..." aria-label="Search bookings">
-            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="bkTabs"></div>
-          </div>
-          <div style="display:flex;gap:8px;">
-            <button type="button" class="btn btn-secondary btn-sm" id="bkCalendarBtn">Week Schedule</button>
-            <button type="button" class="btn btn-primary btn-sm" id="newWalkinBtn">+ New Booking</button>
-          </div>
-        </div>
-
-        <div class="table-wrap" id="bkTableWrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Customer</th>
-                <th>Vehicle</th>
-                <th>Dates &amp; Hub</th>
-                <th>Total</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="bkTableBody"></tbody>
-          </table>
-        </div>
-
-        <section class="card card-padded" id="bkCalendarWrap" hidden>
-          <h4 style="margin-bottom:12px;">7-Day Fleet Schedule</h4>
-          <div class="table-wrap" id="bkCalendarGrid"></div>
-        </section>
-      </main>
+  <main class="container admin-content">
+    <div class="admin-toolbar">
+      <div class="admin-toolbar-filters">
+        <input type="search" id="bkSearch" class="form-control" style="width:240px;" placeholder="Search ID, customer, vehicle..." aria-label="Search bookings">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="bkTabs"></div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-primary btn-sm" id="newWalkinBtn">+ New Booking</button>
+      </div>
     </div>
-  </div>
+
+    <div class="table-wrap" id="bkTableWrap">
+      <table class="data-table">
+        <thead><tr><th>ID</th><th>Customer</th><th>Vehicle</th><th>Dates &amp; Hub</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="bkTableBody"></tbody>
+      </table>
+    </div>
+  </main>
 
   <!-- Walk-in Booking Modal -->
   <div class="modal-backdrop" id="walkinModal" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="walkinTitle">
-      <div class="modal-header">
-        <h4 id="walkinTitle">New Walk-in Booking</h4>
-        <button type="button" class="btn btn-ghost btn-sm" id="closeWalkinBtn">&times;</button>
-      </div>
+    <div class="modal-dialog">
+      <div class="modal-header"><h4>New Walk-in Booking</h4><button type="button" class="btn btn-ghost btn-sm" id="closeWalkinBtn">&times;</button></div>
       <form id="walkinForm">
         <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
-          <div class="form-group">
-            <label class="form-label" for="wiCustomer">Customer</label>
-            <select id="wiCustomer" class="form-control" required></select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="wiVehicle">Vehicle</label>
-            <select id="wiVehicle" class="form-control" required></select>
-          </div>
+          <div class="form-group"><label class="form-label" for="wiCustomer">Customer</label><select id="wiCustomer" class="form-control" required></select></div>
+          <div class="form-group"><label class="form-label" for="wiVehicle">Vehicle</label><select id="wiVehicle" class="form-control" required></select></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div class="form-group">
-              <label class="form-label" for="wiPickup">Pickup Date &amp; Time</label>
-              <input type="datetime-local" id="wiPickup" class="form-control" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="wiReturn">Return Date &amp; Time</label>
-              <input type="datetime-local" id="wiReturn" class="form-control" required>
-            </div>
+            <div class="form-group"><label class="form-label" for="wiPickup">Pickup Date</label><input type="date" id="wiPickup" class="form-control" required></div>
+            <div class="form-group"><label class="form-label" for="wiReturn">Return Date</label><input type="date" id="wiReturn" class="form-control" required></div>
           </div>
           <div id="wiAvailMsg"></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div class="form-group">
-              <label class="form-label" for="wiHub">Pickup Hub</label>
-              <select id="wiHub" class="form-control">
-                <option value="Mathura Cantt">Mathura Cantt</option>
-                <option value="Mathura Junction">Mathura Junction</option>
-                <option value="Highway Hub">Highway Hub</option>
-                <option value="Vrindavan Hub">Vrindavan Hub</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="wiMethod">Payment Method</label>
-              <select id="wiMethod" class="form-control">
-                <option value="Cash">Cash</option>
-                <option value="UPI">UPI</option>
-                <option value="Card">Card</option>
-              </select>
-            </div>
+            <div class="form-group"><label class="form-label" for="wiHub">Hub</label><select id="wiHub" class="form-control"><option value="Mathura Cantt">Mathura Cantt</option><option value="Mathura Junction">Mathura Junction</option><option value="Highway Hub">Highway Hub</option><option value="Vrindavan Hub">Vrindavan Hub</option></select></div>
+            <div class="form-group"><label class="form-label" for="wiMethod">Payment</label><select id="wiMethod" class="form-control"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Card">Card</option></select></div>
           </div>
           <div class="text-sm" id="wiPriceSummary"></div>
         </div>
@@ -113,30 +58,13 @@
     </div>
   </div>
 
-  <!-- Reject Modal -->
-  <div class="modal-backdrop" id="bkRejectModal" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="bkRejectTitle">
-      <div class="modal-header">
-        <h4 id="bkRejectTitle">Reject Booking</h4>
-        <button type="button" class="btn btn-ghost btn-sm" id="closeBkRejectBtn">&times;</button>
-      </div>
-      <form id="bkRejectForm">
-        <div class="modal-body">
-          <div class="form-group">
-            <label class="form-label" for="bkRejectReason">Reason (visible to customer)</label>
-            <textarea id="bkRejectReason" class="form-control" rows="3" required></textarea>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" id="cancelBkRejectBtn">Cancel</button>
-          <button type="submit" class="btn btn-danger">Reject Booking</button>
-        </div>
-      </form>
-    </div>
-  </div>
+  <footer id="siteFooter"></footer>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script type="module" src="../js/admin/bookings.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/seed.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/admin-bookings.js"></script>
 </body>
 </html>
-

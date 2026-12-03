@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Customer Login — FleetDrive</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <title>Login — FleetDrive</title>
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/user.css">
@@ -16,9 +13,9 @@
 
   <main class="auth-page">
     <div class="auth-card">
-      <h2>Welcome back</h2>
+      <h2>Sign in to FleetDrive</h2>
       <p class="text-sm text-muted" style="margin-top:4px;margin-bottom:20px;">
-        Sign in to book vehicles, manage trips, and download invoices.
+        Sign in to book vehicles and manage your bookings.
       </p>
 
       <form id="customerLoginForm" novalidate style="display:flex;flex-direction:column;gap:14px;">
@@ -32,34 +29,28 @@
           <label class="form-label" for="loginPassword">Password</label>
           <div class="input-with-action">
             <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
-            <button type="button" class="input-action-btn" data-toggle-pw="loginPassword" aria-label="Show password">
-              <i data-lucide="eye" style="width:16px;height:16px;"></i>
-            </button>
+            <button type="button" class="input-action-btn" data-toggle-pw="loginPassword">Show</button>
           </div>
           <div class="form-error" id="loginPasswordErr"></div>
         </div>
 
         <div class="form-error" id="loginFormErr"></div>
-
         <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginSubmitBtn">Sign in</button>
       </form>
 
       <p class="text-sm text-muted" style="margin-top:16px;text-align:center;">
-        New to FleetDrive? <a href="register.html" style="color:var(--color-accent);font-weight:600;">Create an account</a>
+        New to FleetDrive? <a href="register.html" style="color:#F97316;font-weight:600;">Create an account</a>
       </p>
-
-      <div class="demo-hint-box">
-        <strong>Demo Customer Credentials:</strong><br>
-        Email: <code>rahul@example.com</code> &bull; Password: <code>User@123</code><br>
-        Email: <code>priya@example.com</code> &bull; Password: <code>User@123</code>
-      </div>
     </div>
   </main>
 
   <footer id="siteFooter"></footer>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script type="module" src="../js/user/auth-pages.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/seed.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/auth-pages.js"></script>
 </body>
 </html>
-
